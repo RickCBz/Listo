@@ -24,8 +24,7 @@ jobs:
         with:
           workspaces: "src-tauri -> target"
 
-      # El package-lock.json se genera con npm 11; npm 10 (el de Node 22) lo rechaza.
-      - run: npx -y npm@11 ci
+      - run: npm ci
 
       - uses: tauri-apps/tauri-action@v0
         env:
