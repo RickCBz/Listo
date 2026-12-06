@@ -29,7 +29,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDkzNUQ0QTE3NEE5RTMxNzUKUldSMU1aNUtGMHBkazF5NWl0NVh6RnJUdlRGMElNd0FYYlVqbHFDbHAyanFWMEgxRGsycDNIczIK",
       "endpoints": ["https://github.com/RickCBz/Listo/releases/latest/download/latest.json"],
       "windows": {
         "installMode": "passive"
