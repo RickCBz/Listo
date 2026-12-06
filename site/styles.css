@@ -253,6 +253,15 @@ code {
 .perks span {
   margin-inline: 0.35em;
 }
+.ss-note {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.ss-note a {
+  color: var(--ink);
+  font-weight: 600;
+}
 
 /* ---------- Ventana de la app (composición; reemplazar por captura real) ---------- */
 .window {

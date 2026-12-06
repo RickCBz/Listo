@@ -9,9 +9,10 @@ App de bandeja para Windows que, en LoL, **acepta la partida, banea y elige camp
 
 ## Uso
 
-1. Instala y abre Listo; aparece un icono en la bandeja. Gris: esperando a LoL. Verde: conectado. Ámbar: en pausa.
-2. En **Campeones**, elige hasta 3 bans y 3 picks por rol, en orden de preferencia. La lista **Todos** es el respaldo de cualquier rol y también se usa en partidas a ciegas.
-3. Clic derecho en el icono → **Pausar** cuando quieras jugar a mano.
+1. Descarga `Listo_x.y.z_x64-setup.exe` desde [Releases](https://github.com/RickCBz/Listo/releases/latest) y ábrelo. Si Windows muestra «Windows protegió tu PC», haz clic en **Más información** → **Ejecutar de todas formas**. Ese aviso de SmartScreen aparece porque el instalador todavía no tiene firma de código.
+2. Abre Listo; aparece un icono en la bandeja. Gris: esperando a LoL. Verde: conectado. Ámbar: en pausa.
+3. En **Campeones**, elige hasta 3 bans y 3 picks por rol, en orden de preferencia. La lista **Todos** es el respaldo de cualquier rol y también se usa en partidas a ciegas.
+4. Clic derecho en el icono → **Pausar** cuando quieras jugar a mano.
 
 ## Desarrollo
 

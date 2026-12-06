@@ -35,7 +35,7 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: Listo ${{ github.ref_name }}
           releaseBody: |
-            Descarga `Listo_*_x64-setup.exe` y ábrelo para instalar.
+            Descarga `Listo_*_x64-setup.exe` y ábrelo para instalar. Si Windows muestra «Windows protegió tu PC», haz clic en **Más información** → **Ejecutar de todas formas**.
             Si ya tienes Listo, actualízalo desde el botón de la app.
           releaseDraft: false
           prerelease: false
