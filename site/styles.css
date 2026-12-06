@@ -157,26 +157,6 @@ code {
 .nav-links a:hover {
   text-decoration: underline;
 }
-.nav-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px 9px 13px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: var(--mint);
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.25s var(--ease);
-}
-.nav-cta svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2.2;
-}
-.nav-cta:hover {
-  transform: translateY(-1px);
-}
 
 .hero-grid {
   display: grid;
@@ -1222,9 +1202,6 @@ h2 {
 .kofi svg {
   transition: transform 0.25s var(--ease);
 }
-.text-link {
-  font-weight: 600;
-}
 
 /* ---------- Pie ---------- */
 .foot {
@@ -1309,9 +1286,6 @@ h2 {
 @media (max-width: 720px) {
   .nav-links {
     display: none;
-  }
-  .nav-cta {
-    margin-left: auto;
   }
   .lead {
     margin-top: 22px;
