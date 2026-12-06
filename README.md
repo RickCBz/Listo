@@ -1,0 +1,47 @@
+# Listo
+
+App de bandeja para Windows que, en LoL, **acepta la partida, banea y elige campeón por ti** y pone las **runas recomendadas**. Pensada para cuando te alejas de la PC mientras buscas partida.
+
+- **Liviana.** Con LoL cerrado solo espera a que aparezca el archivo `lockfile` del cliente: no sondea y no gasta CPU. La ventana de ajustes solo existe mientras la tienes abierta.
+- **Tú decides.** Marca tu campeón apenas te toca y **solo lo bloquea cuando quedan 5 s**. Si cambiaste el campeón a mano, bloquea el tuyo.
+- **No toca tus runas.** Solo edita la página llamada **«Listo»**. Si tienes todas las páginas ocupadas, renombra una a «Listo».
+- **No inyecta nada.** Usa la API local del cliente (LCU), igual que otras apps conocidas. No lee ni modifica el juego.
+
+## Uso
+
+1. Instala y abre Listo; aparece un icono en la bandeja. Gris: esperando a LoL. Verde: conectado. Ámbar: en pausa.
+2. En **Campeones**, elige hasta 3 bans y 3 picks por rol, en orden de preferencia. La lista **Todos** es el respaldo de cualquier rol y también se usa en partidas a ciegas.
+3. Clic derecho en el icono → **Pausar** cuando quieras jugar a mano.
+
+## Desarrollo
+
+Requisitos: Node 22, Rust estable y Visual Studio Build Tools (C++).
+
+```powershell
+npm install
+npm run tauri dev      # app en modo desarrollo
+cd src-tauri; cargo test   # pruebas de la lógica de selección
+npm run tauri build    # instalador NSIS en src-tauri/target/release/bundle
+```
+
+- [src-tauri/src/autopilot.rs](src-tauri/src/autopilot.rs): decisiones (qué banear o elegir, cuándo bloquear, runas). Funciones puras con pruebas.
+- [src-tauri/src/lcu.rs](src-tauri/src/lcu.rs): conexión con el cliente (lockfile, WebSocket y REST).
+- [src-tauri/src/lib.rs](src-tauri/src/lib.rs): bandeja, ventana, inicio con Windows y configuración.
+- [src/app](src/app): pantalla de ajustes (Angular).
+- [site](site): página de descarga, publicada en GitHub Pages.
+
+## Publicar una versión
+
+1. Sube la versión en `package.json` (la app la toma de ahí).
+2. Haz commit y crea la etiqueta: `git tag v0.2.0` y `git push --follow-tags`.
+3. El workflow [release.yml](.github/workflows/release.yml) compila el instalador, lo firma para el actualizador y publica el release con `latest.json`. Las apps instaladas ven la versión nueva en el pie de la ventana y se actualizan con un clic.
+
+Requiere dos secretos en el repositorio: `TAURI_SIGNING_PRIVATE_KEY` (contenido de la clave privada) y `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. La clave pública va en `plugins.updater.pubkey` de [tauri.conf.json](src-tauri/tauri.conf.json). Si pierdes la clave privada, las apps instaladas ya no podrán actualizarse solas.
+
+## Avisos
+
+- La API local del cliente no es oficial: Riot puede cambiarla sin aviso.
+- Riot no permite apps que usen la API del cliente a jugadores de Corea.
+- Banear y elegir automáticamente es una zona gris de la política de Riot (*"Products should not remove game decisions"*). Por eso Listo solo bloquea al final del turno y respeta tu elección manual. Úsalo bajo tu responsabilidad.
+
+Listo isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
