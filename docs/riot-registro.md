@@ -4,8 +4,14 @@ Esto se hace con tu cuenta de Riot: *Register Product → Personal API Key / Pro
 
 **Product name:** Listo
 
+**Product URL:** https://rickcbz.github.io/Listo/
+
+**Source code:** https://github.com/RickCBz/Listo
+
+**Downloads:** https://github.com/RickCBz/Listo/releases (Windows 10/11, 64-bit)
+
 **Product description (EN):**
-Listo is a free, open-source Windows tray app for League of Legends. While the player is queued and away from the keyboard, it accepts the ready check, pre-selects (hovers) the bans and picks the player configured in advance for their role, and only locks them in when about 5 seconds remain in the turn. If the player is present and changes the selection, Listo locks the player's own choice. After the pick, it applies Riot's recommended rune page to a single page named "Listo" and never modifies other pages. Optionally (off by default), it posts a single message in the champion select chat with the player's role and their configured picks and bans. It uses only the League Client (LCU) API on 127.0.0.1, does not read or modify game memory, does not reveal player names, and does not interact with the game once the match starts. It is free, with an optional donation link, and is not available to players in Korea.
+Listo is a free Windows tray app for League of Legends, with its source code public on GitHub. While the player is queued and away from the keyboard, it accepts the ready check, pre-selects (hovers) the bans and picks the player configured in advance for their role, and only locks them in when about 5 seconds remain in the turn. If the player is present and changes the selection, Listo locks the player's own choice. After the pick, it applies Riot's recommended rune page to a single page named "Listo" and never modifies other pages. Optionally (off by default), it posts a single message in the champion select chat with the player's role and their configured picks and bans. It uses only the League Client (LCU) API on 127.0.0.1, does not read or modify game memory, does not reveal player names, and does not interact with the game once the match starts. It is free, with an optional donation link, and is not available to players in Korea.
 
 **LCU endpoints used:**
 - WebSocket subscriptions: `OnJsonApiEvent_lol-gameflow_v1_gameflow-phase`, `OnJsonApiEvent_lol-matchmaking_v1_ready-check`, `OnJsonApiEvent_lol-champ-select_v1_session`
