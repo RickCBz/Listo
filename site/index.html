@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listo · Aceptas, baneas y eliges aunque no estés frente a la PC</title>
+  <meta name="description" content="App gratuita para Windows que acepta la partida de LoL, banea y elige tu campeón según tu rol, aunque no estés frente a la PC. Sin anuncios, ~3 MB.">
+  <meta name="theme-color" content="#6AF18F">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:title" content="Listo · Aceptas, baneas y eliges aunque no estés frente a la PC">
+  <meta property="og:description" content="App gratuita para Windows: acepta la partida, banea y elige según tu rol. Sin anuncios, ~3 MB.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="hero" id="inicio">
+    <nav class="nav wrap" aria-label="Principal">
+      <a class="brand" href="#inicio">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9"/><path d="M10 16.5l4.2 4.2L22.5 11.5"/></svg>
+        Listo
+      </a>
+      <ul class="nav-links">
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#instalacion">Instalación</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+      </ul>
+      <a class="nav-cta" href="#instalacion" data-download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Descargar
+      </a>
+    </nav>
+
+    <div class="hero-grid wrap">
+      <div class="hero-copy">
+        <h1>Aceptas, baneas y eliges aunque no estés frente a la PC.</h1>
+        <p class="lead">Listo espera en la bandeja de Windows. Cuando salta la partida, la acepta, y en la selección banea y elige según tu rol. Si vuelves a tiempo, decides tú.</p>
+        <div class="cta">
+          <a class="download" href="#instalacion" data-download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span class="download-text">
+              Descargar para Windows
+              <small data-release hidden></small>
+            </span>
+          </a>
+          <p class="perks">Gratis <span aria-hidden="true">·</span> Sin anuncios <span aria-hidden="true">·</span> ~3 MB</p>
+        </div>
+      </div>
+
+      <div class="window" role="img" aria-label="Ventana de ajustes de Listo: pestañas Campeones y Opciones, roles, filas Elegir y Banear con tres casillas cada una y el buscador de campeones.">
+        <div class="titlebar" aria-hidden="true">
+          <svg class="mark" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="9"/><path d="M10 16.5l4.2 4.2L22.5 11.5"/></svg>
+          Listo
+          <span class="controls">
+            <span><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></span>
+            <span class="off"><svg viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" rx="1.5"/></svg></span>
+            <span><svg viewBox="0 0 10 10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
+          </span>
+        </div>
+        <div class="app" aria-hidden="true">
+          <div class="app-top">
+            <span class="app-brand">
+              <svg class="mark" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="9"/><path d="M10 16.5l4.2 4.2L22.5 11.5"/></svg>
+              <b>Listo</b>
+              <span class="app-donate"><svg viewBox="0 0 16 16"><path d="M8 13.5S2.5 10.2 2.5 6.2A2.9 2.9 0 0 1 8 4.8a2.9 2.9 0 0 1 5.5 1.4c0 4-5.5 7.3-5.5 7.3z"/></svg>Apoyar</span>
+            </span>
+            <span class="app-status"><i></i>Buscando partida</span>
+          </div>
+          <div class="app-tabs"><span class="on">Campeones</span><span>Opciones</span></div>
+          <div class="app-roles"><span>Top</span><span>Jungla</span><span class="on">Mid</span><span>ADC</span><span>Support</span><span>Todos</span></div>
+          <div class="app-row">
+            <span class="app-label">Elegir</span>
+            <span class="app-slots">
+              <span class="slot"><span class="tile p1"><i>1</i></span><span class="nm"></span></span>
+              <span class="slot"><span class="tile p2"><i>2</i></span><span class="nm short"></span></span>
+              <span class="slot"><span class="tile add on"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></span><span class="nm-text">Añadir</span></span>
+            </span>
+          </div>
+          <div class="app-row ban">
+            <span class="app-label">Banear</span>
+            <span class="app-slots">
+              <span class="slot"><span class="tile p3"><i>1</i></span><span class="nm short"></span></span>
+              <span class="slot"><span class="tile p4"><i>2</i></span><span class="nm"></span></span>
+              <span class="slot"><span class="tile p5"><i>3</i></span><span class="nm short"></span></span>
+            </span>
+          </div>
+          <div class="app-picker">
+            <span class="app-search">
+              <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+              Buscar para Elegir 3
+            </span>
+            <span class="app-grid">
+              <span class="p6"></span><span class="p7"></span><span class="p8"></span><span class="p9"></span><span class="p1"></span>
+              <span class="p2"></span><span class="p3"></span><span class="p4"></span><span class="p5"></span><span class="p6"></span>
+              <span class="p7"></span><span class="p8"></span><span class="p9"></span><span class="p1"></span><span class="p2"></span>
+            </span>
+          </div>
+          <p class="app-hint">El <b>1</b> es tu primera opción; si no está libre, prueba la siguiente. Si nadie de tu rol está libre, usa la lista de <b>Todos</b>.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="how" id="como-funciona" aria-labelledby="como-funciona-t">
+      <div class="wrap">
+        <div class="how-head">
+          <h2 id="como-funciona-t">Cómo funciona</h2>
+          <p>Eliges tus campeones una vez. Después, en cada partida, Listo hace lo suyo en el momento justo de la selección.</p>
+        </div>
+
+        <ol class="moments">
+          <li class="moment">
+            <div class="moment-text">
+              <h3><span class="when">Salta la partida.</span>&nbsp;La acepta en cuanto aparece.</h3>
+              <p>Busca partida, ve por agua y vuelve. No hace falta quedarte mirando la pantalla.</p>
+            </div>
+            <div class="viz viz-accept" aria-hidden="true">
+              <span class="log"><i class="dot"></i>Buscando partida</span>
+              <span class="log found"><i class="dot"></i>Partida encontrada</span>
+              <span class="log ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aceptada</span>
+            </div>
+          </li>
+
+          <li class="moment">
+            <div class="moment-text">
+              <h3><span class="when">Turno de ban.</span>&nbsp;Banea según tu rol.</h3>
+              <p>Guardas 3 opciones de ban y 3 de pick por cada rol, en orden de preferencia. Si ninguna está libre, usa tu lista <b>Todos</b> como respaldo.</p>
+              <p>Nunca banea lo que marcó un compañero: pasa a tu siguiente opción.</p>
+            </div>
+            <div class="viz viz-ban" aria-hidden="true">
+              <p class="viz-cap">Tus bans de Mid</p>
+              <div class="opts">
+                <span class="opt skip"><span class="tile p3"><i>1</i><span class="mate"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.5"/><path d="M3.5 13.5c.8-2.4 2.5-3.5 4.5-3.5s3.7 1.1 4.5 3.5"/></svg></span></span><small>Lo marcó un compañero</small></span>
+                <span class="opt banned"><span class="tile p4"><i>2</i></span><small>Baneado</small></span>
+                <span class="opt"><span class="tile p5"><i>3</i></span><small>En reserva</small></span>
+              </div>
+            </div>
+          </li>
+
+          <li class="moment">
+            <div class="moment-text">
+              <h3><span class="when">Turno de pick.</span>&nbsp;Marca tu campeón al instante y lo bloquea cuando quedan unos 5 s.</h3>
+              <p>Mientras tanto, el pick sigue en tus manos. Si lo cambias a mano, Listo respeta tu cambio y bloquea el tuyo.</p>
+            </div>
+            <div class="viz viz-clock" data-clock>
+              <div class="clock-top" aria-hidden="true">
+                <span class="tile p1 pick"><span class="lock"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+                <span class="clock-state">
+                  <b class="st-hover">Marcado</b><b class="st-lock">Bloqueado</b>
+                  <span class="clock-time"><span data-sec>5</span> s</span>
+                </span>
+              </div>
+              <button class="replay" type="button" data-replay hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.7h3.7"/></svg>
+                Repetir
+              </button>
+              <div class="track" aria-hidden="true">
+                <span class="fill"></span>
+                <span class="lockline"><em>Quedan 5 s</em></span>
+              </div>
+              <div class="axis" aria-hidden="true"><span>Empieza tu turno</span><span>Fin</span></div>
+            </div>
+          </li>
+
+          <li class="moment">
+            <div class="moment-text">
+              <h3><span class="when">Antes de cargar.</span>&nbsp;Pone las runas recomendadas.</h3>
+              <p>Aplica las runas que Riot recomienda para tu campeón, solo en una página de runas llamada <b>«Listo»</b>. Tus otras páginas quedan como están.</p>
+            </div>
+            <div class="viz viz-runes" aria-hidden="true">
+              <span class="page"><span>Mi página</span><small>No se toca</small></span>
+              <span class="page"><span>Ranked</span><small>No se toca</small></span>
+              <span class="page listo"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Listo</span><small>Runas recomendadas</small></span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="light" aria-labelledby="liviana-t">
+      <div class="wrap">
+        <h2 id="liviana-t">Liviana: <span class="num">~3 MB</span> de instalador, <span class="num">~6 MB</span> de RAM y <span class="num">0 %</span> de CPU durante una partida.</h2>
+        <div class="light-notes">
+          <p>Con LoL cerrado no hace sondeos: espera sin gastar recursos hasta que abres el cliente. La ventana de ajustes solo existe mientras la tienes abierta.</p>
+          <p class="fine">Valores medidos. Pueden variar según tu PC.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="install" id="instalacion" aria-labelledby="instalacion-t">
+      <div class="wrap install-grid">
+        <div class="install-head">
+          <h2 id="instalacion-t">Instalación</h2>
+          <p>Para Windows 10 y 11 de 64 bits.</p>
+          <a class="download small" href="#instalacion" data-download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span class="download-text">
+              Descargar para Windows
+              <small data-release hidden></small>
+            </span>
+          </a>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Descarga <code data-filename>Listo_x.y.z_x64-setup.exe</code> y ábrelo.</h3>
+            <p>Se instala solo para tu usuario y no pide permisos de administrador.</p>
+          </li>
+          <li>
+            <h3>Si Windows muestra «Windows protegió tu PC», sigue de largo.</h3>
+            <p>Es SmartScreen, y aparece porque Listo todavía no tiene firma de código. Haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>.</p>
+            <div class="smartscreen" aria-hidden="true">
+              <b>Windows protegió tu PC</b>
+              <span class="ss-line"></span>
+              <span class="ss-line short"></span>
+              <span class="ss-link"><i>1</i>Más información</span>
+              <span class="ss-buttons"><span class="ss-btn primary"><i>2</i>Ejecutar de todas formas</span><span class="ss-btn">No ejecutar</span></span>
+            </div>
+          </li>
+          <li>
+            <h3>Elige tus campeones.</h3>
+            <p>La primera vez se abre la ventana de ajustes. Escoge hasta 3 bans y 3 picks por rol, en orden de preferencia.</p>
+          </li>
+          <li>
+            <h3>Actualiza con un botón.</h3>
+            <p>Cuando sale una versión nueva, la instalas desde un botón dentro de la app.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="faq" id="preguntas" aria-labelledby="preguntas-t">
+      <div class="wrap faq-grid">
+        <h2 id="preguntas-t">Preguntas frecuentes</h2>
+        <div class="qa">
+          <details open>
+            <summary>¿Toca el juego?</summary>
+            <p>No. Listo usa solo la API local del cliente de LoL, igual que otras apps conocidas. No lee la memoria del juego y no hace nada una vez que empieza la partida.</p>
+          </details>
+          <details>
+            <summary>¿Riot lo aprueba? ¿Es seguro para mi cuenta?</summary>
+            <p>Listo no está aprobado ni respaldado por Riot. La API del cliente no es oficial y Riot puede cambiarla sin aviso. Automatizar bans y picks es una zona gris de sus políticas; por eso Listo bloquea recién al final de tu turno y respeta lo que elijas a mano. Úsalo bajo tu responsabilidad.</p>
+          </details>
+          <details>
+            <summary>¿Necesita internet?</summary>
+            <p>Sí, para descargar la lista de campeones de Data Dragon, el servicio de datos de Riot.</p>
+          </details>
+          <details>
+            <summary>¿Funciona en ARAM?</summary>
+            <p>En ARAM solo acepta la partida.</p>
+          </details>
+          <details>
+            <summary>¿Y en partidas a ciegas?</summary>
+            <p>Usa tu lista <b>Todos</b>.</p>
+          </details>
+          <details>
+            <summary>¿Cómo juego sin que haga nada?</summary>
+            <p>Clic derecho en el icono de la bandeja y elige <b>Pausar</b>. El icono se pone ámbar mientras está en pausa.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa con mis páginas de runas?</summary>
+            <p>Solo edita la página llamada «Listo». Si tienes todas las páginas ocupadas, renombra una a «Listo».</p>
+          </details>
+          <details>
+            <summary>¿Se puede usar en Corea?</summary>
+            <p>No. Riot no permite este tipo de apps a jugadores de Corea.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto cuesta?</summary>
+            <p>Nada. No tiene anuncios ni funciones de pago.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="support" aria-labelledby="apoyo-t">
+      <div class="wrap support-grid">
+        <h2 id="apoyo-t">¿Te sirve Listo? Invítame un café.</h2>
+        <div class="support-body">
+          <p>Listo es gratis y sin anuncios. Si te ayuda, puedes apoyar su desarrollo con una donación en Ko-fi.</p>
+          <div class="support-actions">
+            <a class="kofi" href="https://ko-fi.com/rickcb" rel="noopener">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2.5 10.2 2.5 6.2A2.9 2.9 0 0 1 8 4.8a2.9 2.9 0 0 1 5.5 1.4c0 4-5.5 7.3-5.5 7.3z"/></svg>
+              Apoyar en Ko-fi
+            </a>
+            <a class="text-link" href="#instalacion" data-download>Descargar para Windows</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <a class="brand" href="#inicio">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9"/><path d="M10 16.5l4.2 4.2L22.5 11.5"/></svg>
+          Listo
+        </a>
+        <p>© 2026 RickCB</p>
+        <a class="gh" href="#inicio" data-repo>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+      <p class="legal">Listo no está respaldado por Riot Games y no refleja las opiniones de Riot Games ni de nadie involucrado oficialmente en la producción o gestión de sus propiedades. Riot Games y todas sus propiedades asociadas son marcas comerciales o registradas de Riot Games, Inc.</p>
+      <p class="legal" lang="en">Listo isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="2" y="2" width="28" height="28" rx="9" />
+      <path d="M10 16.5l4.2 4.2L22.5 11.5" />
+    </svg>
+    <h1>Listo</h1>
+    @if (donateUrl) {
+      <button class="donate" (click)="donate()" title="Apoya el proyecto con una donación">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2.5 10.2 2.5 6.2A2.9 2.9 0 0 1 8 4.8a2.9 2.9 0 0 1 5.5 1.4c0 4-5.5 7.3-5.5 7.3z" /></svg>
+        Apoyar
+      </button>
+    }
+  </div>
+  <p class="status" role="status" [class.on]="status().active && !status().paused" [class.paused]="status().paused">
+    <span class="dot"></span>{{ status().paused ? "En pausa" : status().text }}
+  </p>
+</header>
+
+<div class="tabbar">
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button role="tab" id="tab-champs" [attr.aria-selected]="tab() === 'champs'" (click)="selectTab('champs')">Campeones</button>
+    <button role="tab" id="tab-options" [attr.aria-selected]="tab() === 'options'" (click)="selectTab('options')">Opciones</button>
+  </nav>
+  @if (tab() === "champs") {
+    <div class="help">
+      <button class="help-btn" aria-describedby="help-tip" (keydown.escape)="$any($event.target).blur()">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /><path d="M6.2 6.3a1.9 1.9 0 1 1 2.6 1.7c-.5.2-.8.6-.8 1.1v.5M8 11.3v.2" /></svg>
+        ¿Cómo elige?
+      </button>
+      <p class="tip" role="tooltip" id="help-tip">
+        Usa tu opción <b>1</b>. Si ya la eligieron o la banearon, pasa a la <b>2</b> y luego a la <b>3</b>. Si ninguna está libre, usa tu lista de <b>Todos</b>. Nunca banea lo que marcó un compañero.
+      </p>
+    </div>
+  }
+</div>
+
+@if (status().notice) {
+  <p class="notice" role="alert">{{ status().notice }}</p>
+}
+
+@if (config(); as cfg) {
+  @if (tab() === "champs") {
+    <main class="panel" role="tabpanel" aria-labelledby="tab-champs">
+      <div class="roles" role="tablist" aria-label="Rol">
+        @for (r of roles; track r.key) {
+          <button role="tab" [attr.aria-selected]="role() === r.key" (click)="selectRole(r.key)">{{ r.label }}</button>
+        }
+      </div>
+
+      @for (k of kinds; track k.key) {
+        <div class="row" [class.ban]="k.key === 'bans'">
+          <span class="row-label">{{ k.label }}</span>
+          <div class="slots">
+            @for (i of slots; track i) {
+              @let ids = list(k.key);
+              @let id = ids[i];
+              @let c = champ(id);
+              <div class="slot">
+                @if (id !== undefined) {
+                  <button class="tile" [class.active]="isPicking(k.key, i)" (click)="open(k.key, i)" [attr.aria-label]="'Cambiar opción ' + (i + 1) + ': ' + (c?.name ?? id)">
+                    @if (c) {
+                      <img [src]="c.icon" alt="" width="48" height="48" />
+                    } @else {
+                      <span class="noimg">#{{ id }}</span>
+                    }
+                    <span class="order">{{ i + 1 }}</span>
+                  </button>
+                  <button class="remove" (click)="remove(k.key, i)" [attr.aria-label]="'Quitar ' + (c?.name ?? id)">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+                  </button>
+                  <span class="name">{{ c?.name }}</span>
+                } @else if (i === ids.length) {
+                  <button class="tile add" [class.active]="isPicking(k.key, i)" (click)="open(k.key, i)" [attr.aria-label]="k.label + ': añadir opción ' + (i + 1)">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg>
+                  </button>
+                  <span class="name">Añadir</span>
+                } @else {
+                  <span class="tile ghost" aria-hidden="true"></span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      @if (target()) {
+        <div class="picker" (keydown.escape)="cancel()">
+          <div class="search">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5L14 14" /></svg>
+            <input #search type="search" [placeholder]="'Buscar para ' + targetLabel()" [attr.aria-label]="'Buscar campeón para ' + targetLabel()" [value]="query()" (input)="query.set($any($event.target).value)" (keydown.enter)="choose(filtered()[0])" />
+            @if (query() || picking()) {
+              <button class="icon-btn" (click)="cancel()" aria-label="Cancelar">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+              </button>
+            }
+          </div>
+          @if (champsError()) {
+            <p class="empty-state">No se pudo cargar la lista de campeones. Revisa tu conexión a internet y vuelve a abrir esta ventana.</p>
+          } @else if (!champs().length) {
+            <p class="empty-state">Cargando campeones…</p>
+          } @else {
+            <ul class="grid">
+              @for (c of filtered(); track c.id) {
+                <li>
+                  <button (click)="choose(c)">
+                    <img [src]="c.icon" alt="" loading="lazy" width="44" height="44" />
+                    <span>{{ c.name }}</span>
+                  </button>
+                </li>
+              } @empty {
+                <li class="empty-state">Ningún campeón coincide con «{{ query() }}».</li>
+              }
+            </ul>
+          }
+        </div>
+      } @else {
+        <p class="full">Lista completa. Toca un campeón de arriba para cambiarlo.</p>
+      }
+    </main>
+  } @else {
+    <main class="panel options" role="tabpanel" aria-labelledby="tab-options">
+      <ul class="switches">
+        @for (s of switches; track s.key) {
+          <li>
+            <label>
+              <span>
+                <b>{{ s.title }}</b>
+                <small>{{ s.hint }}</small>
+              </span>
+              <input type="checkbox" role="switch" [checked]="cfg[s.key]" (change)="toggle(s.key, $any($event.target).checked)" />
+            </label>
+          </li>
+        }
+      </ul>
+
+      @if (cfg.chat) {
+        <section class="chat" aria-label="Mensaje en el chat">
+          <label for="greeting">Saludo</label>
+          <input id="greeting" maxlength="60" placeholder="Hola, soy Listo." [value]="greeting()" (input)="greeting.set($any($event.target).value)" (change)="saveGreeting()" />
+          <div class="roles" role="tablist" aria-label="Vista previa según tu rol">
+            @for (r of previewRoles; track r.key) {
+              <button role="tab" [attr.aria-selected]="chatRole() === r.key" (click)="chatRole.set(r.key)">{{ r.label }}</button>
+            }
+          </div>
+          <p class="bubble" aria-live="polite"><b>Tú</b>{{ chatPreview() }}</p>
+          <small>Se envía una vez por partida, cuando se abre el chat de la selección.</small>
+        </section>
+      }
+
+      <div class="field">
+        <label for="dir">Carpeta de LoL</label>
+        <div class="dir">
+          <input id="dir" [value]="dir()" (input)="dir.set($any($event.target).value)" [placeholder]="dirDetected()" />
+          <button class="btn" (click)="applyDir()" [disabled]="dir().trim() === cfg.league_dir">Aplicar y reiniciar</button>
+        </div>
+      </div>
+
+      <p class="legal">
+        Listo no está respaldado por Riot Games y no refleja las opiniones de Riot Games ni de nadie involucrado oficialmente en la producción o gestión de sus propiedades. Riot Games y todas sus propiedades asociadas son marcas comerciales o registradas de Riot Games, Inc.
+      </p>
+    </main>
+  }
+}
+
+<footer class="credits">
+  <span>© {{ year }} RickCB</span>
+  @let u = update();
+  <span class="ver">
+    <span>v{{ version() }}</span>
+    @switch (u.state) {
+      @case ("available") {
+        <button class="update" (click)="installUpdate()">Actualizar a v{{ u.version }}</button>
+      }
+      @case ("downloading") {
+        <span role="status">Actualizando{{ u.progress === undefined ? "…" : " " + u.progress + " %" }}</span>
+      }
+      @case ("checking") {
+        <span role="status">Buscando…</span>
+      }
+      @case ("latest") {
+        <span>Al día</span>
+      }
+      @case ("error") {
+        <button class="link" (click)="checkUpdate(true)">No se pudo buscar · Reintentar</button>
+      }
+      @default {
+        <button class="link" (click)="checkUpdate(true)">Buscar actualización</button>
+      }
+    }
+  </span>
+</footer>
