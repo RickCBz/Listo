@@ -17,23 +17,12 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
-    "createUpdaterArtifacts": true,
-    "icon": [
-      "icons/32x32.png",
-      "icons/128x128.png",
-      "icons/128x128@2x.png",
-      "icons/icon.icns",
-      "icons/icon.ico"
-    ]
+    "createUpdaterArtifacts": true
   },
   "plugins": {
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDkzNUQ0QTE3NEE5RTMxNzUKUldSMU1aNUtGMHBkazF5NWl0NVh6RnJUdlRGMElNd0FYYlVqbHFDbHAyanFWMEgxRGsycDNIczIK",
-      "endpoints": ["https://github.com/RickCBz/Listo/releases/latest/download/latest.json"],
-      "windows": {
-        "installMode": "passive"
-      }
+      "endpoints": ["https://github.com/RickCBz/Listo/releases/latest/download/latest.json"]
     }
   }
 }

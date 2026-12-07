@@ -1,5 +1,6 @@
 mod autopilot;
 mod lcu;
+mod platform;
 
 use autopilot::Config;
 use serde::Serialize;
@@ -173,6 +174,9 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![get_config, set_config, get_status, detected_league_dir, chat_preview])
         .setup(|app| {
+            // En macOS vive solo en la barra de menús, sin icono en el Dock.
+            #[cfg(target_os = "macos")]
+            app.set_activation_policy(tauri::ActivationPolicy::Accessory);
             let first_run = config_path(app.handle()).is_none_or(|p| !p.exists());
             let cfg = load_config(app.handle());
             apply_autostart(app.handle(), cfg.autostart);
