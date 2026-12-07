@@ -4,6 +4,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen, UnlistenFn } from "@tauri-apps/api/event";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { check, Update } from "@tauri-apps/plugin-updater";
+import { LANGS, TEXTS } from "./i18n";
 
 interface Role {
   bans: number[];
@@ -19,6 +20,8 @@ interface Config {
   league_dir: string;
   chat: boolean;
   chat_greeting: string;
+  lang: string;
+  window_size: string;
 }
 interface Status {
   text: string;
@@ -51,35 +54,24 @@ const norm = (s: string) =>
   templateUrl: "./app.component.html",
 })
 export class AppComponent implements OnInit, OnDestroy {
-  readonly roles = [
-    { key: "top", label: "Top" },
-    { key: "jungle", label: "Jungla" },
-    { key: "middle", label: "Mid" },
-    { key: "bottom", label: "ADC" },
-    { key: "utility", label: "Support" },
-    { key: "any", label: "Todos" },
-  ];
-  readonly kinds: { key: Kind; label: string }[] = [
-    { key: "picks", label: "Elegir" },
-    { key: "bans", label: "Banear" },
-  ];
-  readonly switches: { key: Switch; title: string; hint: string }[] = [
-    { key: "accept", title: "Aceptar partida", hint: "En cuanto aparece." },
-    { key: "ban", title: "Banear", hint: "Marca al empezar y confirma con 5 s restantes." },
-    { key: "pick", title: "Elegir campeón", hint: "Bloquea con 5 s restantes si no lo hiciste tú." },
-    { key: "runes", title: "Runas recomendadas", hint: "Solo en tu página de runas «Listo»." },
-    { key: "chat", title: "Mensaje en el chat", hint: "Al empezar la selección, avisa tu rol, picks y bans." },
-    { key: "autostart", title: "Iniciar con Windows", hint: "Espera a LoL sin gastar recursos." },
-  ];
+  readonly roles = ["top", "jungle", "middle", "bottom", "utility", "any"];
+  readonly kinds: Kind[] = ["picks", "bans"];
+  readonly switches: Switch[] = ["accept", "ban", "pick", "runes", "chat", "autostart"];
   readonly slots = [0, 1, 2];
   /** "" = a ciegas: sin rol ni bans. */
-  readonly previewRoles = [...this.roles.filter((r) => r.key !== "any"), { key: "", label: "A ciegas" }];
+  readonly previewRoles = [...this.roles.filter((r) => r !== "any"), ""];
+  readonly langs = LANGS;
+  readonly sizes = ["small", "medium", "large"] as const;
   readonly donateUrl = DONATE_URL;
   readonly year = new Date().getFullYear();
 
   tab = signal<"champs" | "options">("champs");
   config = signal<Config | null>(null);
-  status = signal<Status>({ text: "Conectando…", active: false, paused: false, notice: "" });
+  /** Textos del idioma guardado; uno desconocido cae en español. */
+  t = computed(() => TEXTS[this.config()?.lang ?? "es"] ?? TEXTS["es"]);
+  /** Idioma de los nombres de campeones; null hasta tener la config, para no descargarlos dos veces. */
+  private ddragon = computed(() => (this.config() ? this.t().ddragon : null));
+  status = signal<Status>({ text: "", active: false, paused: false, notice: "" });
   champs = signal<Champ[]>([]);
   champsError = signal(false);
   role = signal("top");
@@ -99,8 +91,7 @@ export class AppComponent implements OnInit, OnDestroy {
   targetLabel = computed(() => {
     const t = this.target();
     if (!t) return "";
-    const kind = this.kinds.find((k) => k.key === t.kind)!.label;
-    return `${kind} · opción ${t.slot + 1}`;
+    return this.t().option(this.t().kinds[t.kind], t.slot + 1);
   });
   private byId = computed(() => new Map(this.champs().map((c) => [c.id, c])));
   /** Primero los que empiezan con lo escrito ("vi" → Vi antes que Anivia), para que Enter acierte. */
@@ -115,6 +106,11 @@ export class AppComponent implements OnInit, OnDestroy {
 
   constructor() {
     effect(() => this.search()?.nativeElement.focus());
+    effect(() => (document.documentElement.lang = this.config()?.lang ?? "es"));
+    effect(() => {
+      const locale = this.ddragon();
+      if (locale) this.loadChamps(locale);
+    });
     // El texto lo arma Rust, igual que el que se envía en la partida.
     effect(() => {
       const cfg = this.config();
@@ -131,13 +127,14 @@ export class AppComponent implements OnInit, OnDestroy {
       invoke<Status>("get_status"),
       invoke<string>("detected_league_dir"),
     ]);
-    this.config.set(cfg);
+    const fixed = this.withGreeting(cfg);
+    this.config.set(fixed);
+    if (fixed.chat_greeting !== cfg.chat_greeting) this.save(fixed);
     this.status.set(st);
     this.dir.set(cfg.league_dir);
-    this.greeting.set(cfg.chat_greeting);
+    this.greeting.set(fixed.chat_greeting);
     this.dirDetected.set(detected);
     this.unlisten = await listen<Status>("status", (e) => this.status.set(e.payload));
-    this.loadChamps();
     getVersion().then((v) => this.version.set(v));
     this.checkUpdate(false);
   }
@@ -177,16 +174,19 @@ export class AppComponent implements OnInit, OnDestroy {
     this.unlisten?.();
   }
 
-  private async loadChamps() {
+  private async loadChamps(locale: string) {
     try {
       const [version] = await (await fetch(`${DDRAGON}/api/versions.json`)).json();
-      const { data } = await (await fetch(`${DDRAGON}/cdn/${version}/data/es_MX/champion.json`)).json();
+      const { data } = await (await fetch(`${DDRAGON}/cdn/${version}/data/${locale}/champion.json`)).json();
+      // Si se cambió de idioma mientras descargaba, manda la descarga más nueva.
+      if (locale !== this.ddragon()) return;
       const list: Champ[] = Object.values<any>(data).map((c) => ({
         id: Number(c.key),
         name: c.name,
         icon: `${DDRAGON}/cdn/${version}/img/champion/${c.image.full}`,
       }));
-      this.champs.set(list.sort((a, b) => a.name.localeCompare(b.name, "es")));
+      this.champs.set(list.sort((a, b) => a.name.localeCompare(b.name, locale.slice(0, 2))));
+      this.champsError.set(false);
     } catch {
       this.champsError.set(true);
     }
@@ -201,7 +201,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   private nextEmpty(): { kind: Kind; slot: number } | null {
-    const kind = this.kinds.map((k) => k.key).find((k) => this.list(k).length < 3);
+    const kind = this.kinds.find((k) => this.list(k).length < 3);
     return kind ? { kind, slot: this.list(kind).length } : null;
   }
 
@@ -258,6 +258,23 @@ export class AppComponent implements OnInit, OnDestroy {
 
   saveGreeting() {
     this.save({ ...this.config()!, chat_greeting: this.greeting() });
+  }
+
+  setLang(lang: string) {
+    const cfg = this.withGreeting({ ...this.config()!, lang });
+    this.greeting.set(cfg.chat_greeting);
+    this.save(cfg);
+  }
+
+  /** Rust cambia el tamaño de la ventana al guardar. */
+  setSize(window_size: string) {
+    this.save({ ...this.config()!, window_size });
+  }
+
+  /** El saludo de fábrica sigue al idioma; uno escrito a mano no se toca. */
+  private withGreeting(cfg: Config): Config {
+    const factory = LANGS.some((l) => TEXTS[l.key].greetingDefault === cfg.chat_greeting);
+    return factory ? { ...cfg, chat_greeting: (TEXTS[cfg.lang] ?? TEXTS["es"]).greetingDefault } : cfg;
   }
 
   /** Cambiar la carpeta reinicia la app para vigilar la nueva. */
