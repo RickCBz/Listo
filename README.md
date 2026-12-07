@@ -39,10 +39,36 @@ npm run tauri build    # instalador NSIS en src-tauri/target/release/bundle
 
 Requiere dos secretos en el repositorio: `TAURI_SIGNING_PRIVATE_KEY` (contenido de la clave privada) y `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. La clave pública va en `plugins.updater.pubkey` de [tauri.conf.json](src-tauri/tauri.conf.json). Si pierdes la clave privada, las apps instaladas ya no podrán actualizarse solas.
 
+Si además están configurados el secreto `SIGNPATH_API_TOKEN` y la variable `SIGNPATH_ORGANIZATION_ID`, el instalador se firma con SignPath antes de publicarse. Si no están, se publica sin firma de Windows, como hasta ahora. Los pasos están en [docs/firma-de-codigo.md](docs/firma-de-codigo.md).
+
+## Firma de código
+
+Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+- Autores y revisores (*committers and reviewers*): [RickCBz](https://github.com/RickCBz)
+- Aprueba cada firma (*approvers*): [RickCBz](https://github.com/RickCBz)
+- Solo se firman los instaladores que compila [release.yml](.github/workflows/release.yml) en GitHub Actions a partir del código de este repositorio.
+
+### Privacidad
+
+Listo no envía datos personales ni de uso. Solo se conecta a:
+
+- el cliente del juego en tu propia PC (`127.0.0.1`), para aceptar, banear y elegir;
+- GitHub, para buscar actualizaciones;
+- `ddragon.leagueoflegends.com`, el CDN público de Riot, para mostrar las imágenes de los campeones.
+
+El botón «Apoyar» abre Ko-fi en tu navegador solo cuando haces clic.
+
+*Privacy: Listo only connects to the game client on your own PC, to GitHub to check for updates, and to Riot's public Data Dragon CDN for champion images. It sends no personal or usage data.*
+
 ## Avisos
 
 - La API local del cliente no es oficial: Riot puede cambiarla sin aviso.
 - Riot no permite apps que usen la API del cliente a jugadores de Corea.
 - Banear y elegir automáticamente es una zona gris de la política de Riot (*"Products should not remove game decisions"*). Por eso Listo solo bloquea al final del turno y respeta tu elección manual. Úsalo bajo tu responsabilidad.
+
+## Licencia
+
+[MIT](LICENSE).
 
 Listo isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
