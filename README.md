@@ -2,6 +2,8 @@
 
 App de bandeja para Windows que, en LoL, **acepta la partida, banea y elige campeón por ti** y pone las **runas recomendadas**. Pensada para cuando te alejas de la PC mientras buscas partida.
 
+Descarga: [rickcbz.github.io/Listo](https://rickcbz.github.io/Listo/) · [TikTok](https://www.tiktok.com/@listo.app.lol) · [Instagram](https://www.instagram.com/listoapplol/) · [YouTube](https://www.youtube.com/@ListoAppLoL) · [Facebook](https://www.facebook.com/ListoAppLol)
+
 - **Liviana.** Con LoL cerrado solo espera a que aparezca el archivo `lockfile` del cliente: no sondea y no gasta CPU. La ventana de ajustes solo existe mientras la tienes abierta.
 - **Tú decides.** Marca tu campeón apenas te toca y **solo lo bloquea cuando quedan 5 s**. Si cambiaste el campeón a mano, bloquea el tuyo.
 - **No toca tus runas.** Solo edita la página llamada **«Listo»**. Si tienes todas las páginas ocupadas, renombra una a «Listo».

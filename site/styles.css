@@ -420,22 +420,12 @@ code {
   gap: 5px;
   width: 60px;
 }
-.nm {
-  width: 40px;
-  height: 7px;
-  margin-block: 5px 4px;
-  border-radius: 4px;
-  background: var(--surface-2);
-}
-.nm.short {
-  width: 30px;
-}
 .nm-text {
   color: var(--muted);
   font-size: 11.5px;
 }
 
-/* Casillas de campeón: retratos abstractos, sin arte del juego */
+/* Casillas de campeón: retratos de Data Dragon, los mismos que muestra la app */
 .tile {
   position: relative;
   display: grid;
@@ -462,20 +452,23 @@ code {
 }
 .tile[class*=" p"],
 .app-grid span {
-  background:
-    radial-gradient(circle at 50% 40%, oklch(0.84 0.07 var(--h)) 0 19%, transparent 20%),
-    radial-gradient(ellipse 46% 34% at 50% 100%, oklch(0.76 0.08 var(--h)) 0 98%, transparent 100%),
-    linear-gradient(155deg, oklch(0.52 0.13 var(--h)), oklch(0.28 0.08 calc(var(--h) + 50)));
+  background: var(--surface-2) var(--champ) center / 110% no-repeat;
 }
-.p1 { --h: 150; }
-.p2 { --h: 250; }
-.p3 { --h: 30; }
-.p4 { --h: 300; }
-.p5 { --h: 75; }
-.p6 { --h: 200; }
-.p7 { --h: 350; }
-.p8 { --h: 110; }
-.p9 { --h: 275; }
+.p1 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Ahri.png"); }
+.p2 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Lux.png"); }
+.p3 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Zed.png"); }
+.p4 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Yasuo.png"); }
+.p5 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Katarina.png"); }
+.p6 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Annie.png"); }
+.p7 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Akali.png"); }
+.p8 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Ekko.png"); }
+.p9 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Orianna.png"); }
+.p10 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Syndra.png"); }
+.p11 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Viktor.png"); }
+.p12 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Veigar.png"); }
+.p13 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Fizz.png"); }
+.p14 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Galio.png"); }
+.p15 { --champ: url("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Sylas.png"); }
 .app-row.ban .tile {
   filter: grayscale(0.8) brightness(0.85);
 }
@@ -1237,6 +1230,42 @@ h2 {
 .gh svg {
   width: 18px;
   height: 18px;
+  fill: currentColor;
+  stroke: none;
+}
+.social {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--muted);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.social a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+.social svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: none;
+}
+/* Instagram va con trazo, al mismo grosor visual que los demás. */
+.social .ig svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.social .ig .dot {
   fill: currentColor;
   stroke: none;
 }
