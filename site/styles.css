@@ -1233,6 +1233,42 @@ h2 {
   fill: currentColor;
   stroke: none;
 }
+.social {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--muted);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.social a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+.social svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: none;
+}
+/* Instagram va con trazo, al mismo grosor visual que los demás. */
+.social .ig svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.social .ig .dot {
+  fill: currentColor;
+  stroke: none;
+}
 .legal {
   max-width: 90ch;
   margin-top: 20px;
