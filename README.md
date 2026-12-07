@@ -36,8 +36,9 @@ npm run tauri build    # instalador NSIS en src-tauri/target/release/bundle
 ## Publicar una versión
 
 1. Sube la versión en `package.json` (la app la toma de ahí).
-2. Haz commit y crea la etiqueta: `git tag v0.2.0` y `git push --follow-tags`.
-3. El workflow [release.yml](.github/workflows/release.yml) compila el instalador, lo firma para el actualizador y publica el release con `latest.json`. Las apps instaladas ven la versión nueva en el pie de la ventana y se actualizan con un clic.
+2. Agrega su sección en [CHANGELOG.md](CHANGELOG.md), por ejemplo `## [0.2.0] - 2026-12-20`, con lo agregado y lo arreglado. Es el texto que se publica en el release; sin ella, el workflow falla.
+3. Haz commit y crea la etiqueta: `git tag v0.2.0` y `git push --follow-tags`.
+4. El workflow [release.yml](.github/workflows/release.yml) compila el instalador, lo firma para el actualizador y publica el release con `latest.json`. Las apps instaladas ven la versión nueva en el pie de la ventana y se actualizan con un clic.
 
 Requiere dos secretos en el repositorio: `TAURI_SIGNING_PRIVATE_KEY` (contenido de la clave privada) y `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. La clave pública va en `plugins.updater.pubkey` de [tauri.conf.json](src-tauri/tauri.conf.json). Si pierdes la clave privada, las apps instaladas ya no podrán actualizarse solas.
 
