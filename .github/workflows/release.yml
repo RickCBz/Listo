@@ -30,6 +30,19 @@ jobs:
 
       - run: npm ci
 
+      - name: Notas de la versión
+        id: notes
+        shell: pwsh
+        run: |
+          $v = $env:GITHUB_REF_NAME.TrimStart('v')
+          $m = [regex]::Match((Get-Content CHANGELOG.md -Raw), "(?ms)^## \[$([regex]::Escape($v))\][^\r\n]*\r?\n(.*?)(?=^## |\z)")
+          if (-not $m.Success) { throw "CHANGELOG.md no tiene la sección [$v]" }
+          $changes = $m.Groups[1].Value.Trim()
+          $install = "Descarga ``Listo_${v}_x64-setup.exe`` y ábrelo para instalar. Si Windows muestra «Windows protegió tu PC», haz clic en **Más información** → **Ejecutar de todas formas**. Si ya tienes Listo, actualízalo desde el botón de la app."
+          $changes | Out-File changes.md -Encoding utf8
+          "$changes`n`n---`n$install" | Out-File notes.md -Encoding utf8
+          "body<<NOTES_EOF`n$changes`n`n---`n$install`nNOTES_EOF" | Out-File $env:GITHUB_OUTPUT -Append -Encoding utf8
+
       - uses: tauri-apps/tauri-action@v0
         if: env.SIGNPATH != 'true'
         env:
@@ -39,9 +52,7 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: Listo ${{ github.ref_name }}
-          releaseBody: |
-            Descarga `Listo_*_x64-setup.exe` y ábrelo para instalar. Si Windows muestra «Windows protegió tu PC», haz clic en **Más información** → **Ejecutar de todas formas**.
-            Si ya tienes Listo, actualízalo desde el botón de la app.
+          releaseBody: ${{ steps.notes.outputs.body }}
           releaseDraft: false
           prerelease: false
           includeUpdaterJson: true
@@ -94,10 +105,11 @@ jobs:
             const fs = require("fs");
             const [version, url, sigFile] = process.argv.slice(1);
             const p = { signature: fs.readFileSync(sigFile, "utf8").trim(), url };
-            const json = { version, notes: "", pub_date: new Date().toISOString(),
+            const notes = fs.readFileSync("changes.md", "utf8").trim();
+            const json = { version, notes, pub_date: new Date().toISOString(),
               platforms: { "windows-x86_64": p, "windows-x86_64-nsis": p } };
             fs.writeFileSync("latest.json", JSON.stringify(json, null, 2));
           ' "${GITHUB_REF_NAME#v}" "$url" "$exe.sig"
           gh release create "$GITHUB_REF_NAME" "$exe" "$exe.sig" latest.json \
             --title "Listo $GITHUB_REF_NAME" \
-            --notes "Descarga \`$name\` y ábrelo para instalar. Si ya tienes Listo, actualízalo desde el botón de la app."
+            --notes-file notes.md

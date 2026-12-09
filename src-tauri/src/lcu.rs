@@ -151,6 +151,7 @@ async fn session(app: &AppHandle, port: u16, pass: &str) -> Res<()> {
         http: reqwest::Client::builder()
             .use_preconfigured_tls(tls.clone())
             .default_headers(headers)
+            .timeout(Duration::from_secs(10))
             .build()?,
         base: format!("https://127.0.0.1:{port}"),
         log: if cfg!(debug_assertions) {
@@ -159,6 +160,20 @@ async fn session(app: &AppHandle, port: u16, pass: &str) -> Res<()> {
             None
         },
     };
+
+    // Recién abierto, el cliente acepta la conexión antes de cargar sus módulos y descarta las suscripciones:
+    // Listo quedaba conectado pero sin enterarse de nada. Se espera a que termine de cargar.
+    let mut ready = false;
+    for _ in 0..120 {
+        ready = lcu.get("/plugin-manager/v1/status").await.is_some_and(|s| s["state"] == "PluginsInitialized");
+        if ready {
+            break;
+        }
+        sleep(Duration::from_secs(1)).await;
+    }
+    if !ready {
+        return Err("el cliente no terminó de cargar".into());
+    }
 
     let mut req = format!("wss://127.0.0.1:{port}/").into_client_request()?;
     req.headers_mut().insert(header::AUTHORIZATION, auth.parse()?);
