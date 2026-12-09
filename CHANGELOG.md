@@ -2,6 +2,17 @@
 
 Lo que cambió en cada versión de Listo. Cada sección es el texto del release en GitHub: el workflow de releases la copia de aquí y falla si falta la de la versión que se publica.
 
+## [0.1.2] - 2026-12-08
+
+### Agregado
+- Listo habla español, inglés y portugués: la ventana, el menú de la bandeja, los estados y el mensaje del chat. El idioma se elige en Opciones; la primera vez se usa el de Windows.
+- Los nombres de los campeones aparecen en el idioma elegido.
+- La ventana tiene tres tamaños (pequeña, mediana y grande). La primera vez se elige según tu pantalla, y siempre se abre centrada.
+- Preparación para compilar en macOS y Linux (Linux con Wine o Lutris, a modo de prueba). Los instaladores publicados siguen siendo solo para Windows.
+
+### Arreglado
+- Si LoL se cerraba de golpe y dejaba su archivo de conexión, Listo intentaba conectarse a un cliente que ya no existía. Ahora lo ignora hasta que el cliente vuelve a abrir.
+
 ## [0.1.1] - 2026-12-08
 
 ### Arreglado
