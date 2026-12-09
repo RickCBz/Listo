@@ -2,7 +2,7 @@
 
 Lo que cambió en cada versión de Listo. Cada sección es el texto del release en GitHub: el workflow de releases la copia de aquí y falla si falta la de la versión que se publica.
 
-## [0.1.1] - 2026-12-07
+## [0.1.1] - 2026-12-08
 
 ### Arreglado
 - Si Listo ya estaba abierto cuando se iniciaba LoL, se conectaba mientras el cliente todavía cargaba y se quedaba sin recibir avisos: no aceptaba la partida ni elegía campeón hasta reiniciarlo. Ahora espera a que el cliente termine de cargar.
