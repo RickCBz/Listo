@@ -30,6 +30,10 @@ pub struct Config {
     /// Al empezar la selección, avisa en el chat tu rol y tus opciones.
     pub chat: bool,
     pub chat_greeting: String,
+    /// es, en o pt. Vacío = el del sistema.
+    pub lang: String,
+    /// small, medium o large. Vacío = según la pantalla.
+    pub window_size: String,
 }
 
 impl Default for Config {
@@ -44,6 +48,8 @@ impl Default for Config {
             league_dir: String::new(),
             chat: false,
             chat_greeting: "Hola, soy Listo.".into(),
+            lang: String::new(),
+            window_size: String::new(),
         }
     }
 }
@@ -134,11 +140,20 @@ pub fn candidate(cfg: &Config, ban: bool, position: &str, available: &[i64], avo
         .find(|&c| allowed(available, c) && !avoid.contains(&c))
 }
 
-const ROLE_NAMES: [(&str, &str); 5] =
-    [("top", "Top"), ("jungle", "Jungla"), ("middle", "Mid"), ("bottom", "ADC"), ("utility", "Support")];
+const ROLE_KEYS: [&str; 5] = ["top", "jungle", "middle", "bottom", "utility"];
+
+/// Frases del chat: "me tocó", "voy con", "baneo a", "si no", "o" y los roles en el orden de ROLE_KEYS.
+fn chat_words(lang: &str) -> (&'static str, &'static str, &'static str, &'static str, &'static str, [&'static str; 5]) {
+    match lang {
+        "en" => ("I'm", "Going", "Banning", "if not", "or", ["Top", "Jungle", "Mid", "ADC", "Support"]),
+        "pt" => ("Fiquei de", "Vou de", "Vou banir", "se não", "ou", ["Top", "Jungle", "Mid", "ADC", "Suporte"]),
+        _ => ("Me tocó", "Voy con", "Baneo a", "si no", "o", ["Top", "Jungla", "Mid", "ADC", "Support"]),
+    }
+}
 
 /// Mensaje para el chat de la selección: saludo, tu rol y tus opciones en orden.
 pub fn chat_message(cfg: &Config, position: &str, with_bans: bool, name: impl Fn(i64) -> Option<String>) -> String {
+    let (got, pick, ban, if_not, or, roles) = chat_words(&cfg.lang);
     let options = |ban: bool| {
         let mut ids: Vec<i64> = vec![];
         for r in [position, "any"].iter().filter_map(|r| cfg.roles.get(*r)) {
@@ -154,8 +169,8 @@ pub fn chat_message(cfg: &Config, position: &str, with_bans: bool, name: impl Fn
         let (first, rest) = names.split_first()?;
         Some(match rest {
             [] => format!("{verb} {first}."),
-            [a] => format!("{verb} {first}; si no, {a}."),
-            [a, b, ..] => format!("{verb} {first}; si no, {a} o {b}."),
+            [a] => format!("{verb} {first}; {if_not}, {a}."),
+            [a, b, ..] => format!("{verb} {first}; {if_not}, {a} {or} {b}."),
         })
     };
     let mut parts = vec![];
@@ -164,12 +179,12 @@ pub fn chat_message(cfg: &Config, position: &str, with_bans: bool, name: impl Fn
         let end = if greeting.ends_with(['.', '!', '?', '…']) { "" } else { "." };
         parts.push(format!("{greeting}{end}"));
     }
-    if let Some((_, label)) = ROLE_NAMES.iter().find(|(k, _)| *k == position) {
-        parts.push(format!("Me tocó {label}."));
+    if let Some(i) = ROLE_KEYS.iter().position(|k| *k == position) {
+        parts.push(format!("{got} {}.", roles[i]));
     }
-    parts.extend(sentence("Voy con", options(false)));
+    parts.extend(sentence(pick, options(false)));
     if with_bans {
-        parts.extend(sentence("Baneo a", options(true)));
+        parts.extend(sentence(ban, options(true)));
     }
     parts.join(" ")
 }
@@ -300,6 +315,10 @@ mod tests {
         assert_eq!(chat_message(&c, "top", true, names), "¡Buenas! Me tocó Top. Voy con Orianna; si no, Lux.");
         c.chat_greeting = "gg".into();
         assert!(chat_message(&c, "", false, names).starts_with("gg. "));
+        c.lang = "en".into();
+        assert_eq!(chat_message(&c, "middle", true, names), "gg. I'm Mid. Going Orianna; if not, Syndra or Ahri. Banning Fizz; if not, Zed.");
+        c.lang = "pt".into();
+        assert_eq!(chat_message(&c, "utility", false, names), "gg. Fiquei de Suporte. Vou de Orianna; se não, Lux.");
     }
 
     #[test]

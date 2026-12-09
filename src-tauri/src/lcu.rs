@@ -69,15 +69,15 @@ pub async fn run(app: AppHandle) {
         Ok(w)
     });
     let Ok(_watcher) = watcher else {
-        set_status(&app, "Falta la carpeta de LoL", false);
+        set_status(&app, "no_dir", false);
         return;
     };
-    set_status(&app, "Esperando a LoL", false);
+    set_status(&app, "waiting", false);
     loop {
         while rx.try_recv().is_ok() {}
         if let Some((port, pass)) = read_lock(&dir) {
             let result = session(&app, port, &pass).await;
-            set_status(&app, "Esperando a LoL", false);
+            set_status(&app, "waiting", false);
             if result.is_err() {
                 // shortcut: un lockfile viejo (cliente cerrado de golpe) se reintenta cada 5 s hasta que el cliente vuelva; leer el pid si molesta.
                 tokio::select! { _ = rx.recv() => {}, _ = sleep(Duration::from_secs(5)) => {} }
@@ -231,13 +231,13 @@ async fn on_event(app: &AppHandle, lcu: &Lcu, draft: &mut Draft, text: &str) {
 }
 
 fn on_phase(app: &AppHandle, draft: &mut Draft, phase: &str) {
-    let text = match phase {
-        "ChampSelect" => "En selección de campeón",
-        "InProgress" | "Reconnect" => "En partida",
-        "Matchmaking" | "ReadyCheck" => "Buscando partida",
-        _ => "Conectado",
+    let key = match phase {
+        "ChampSelect" => "champ_select",
+        "InProgress" | "Reconnect" => "in_game",
+        "Matchmaking" | "ReadyCheck" => "searching",
+        _ => "connected",
     };
-    set_status(app, text, true);
+    set_status(app, key, true);
     if phase != "ChampSelect" {
         *draft = Draft::default();
     }
@@ -346,7 +346,7 @@ async fn apply_runes(app: &AppHandle, lcu: &Lcu, champ: i64, position: &str) {
     if lcu.call(Method::POST, "/lol-perks/v1/pages", Some(body)).await.is_some() {
         set_notice(app, "");
     } else {
-        set_notice(app, "Runas: no hay espacio. Renombra una de tus páginas a «Listo».");
+        set_notice(app, "runes_full");
     }
 }
 

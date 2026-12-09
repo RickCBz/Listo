@@ -36,6 +36,7 @@ body {
   outline-offset: 2px;
 }
 input,
+select,
 button {
   font: inherit;
   color: inherit;
@@ -597,6 +598,9 @@ input[role="switch"]:checked::after {
 .dir input {
   flex: 1;
   min-width: 0;
+}
+.dir input,
+.prefs select {
   padding: 7px 10px;
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -604,7 +608,17 @@ input[role="switch"]:checked::after {
   background: var(--bg);
   font-size: 13px;
 }
-.dir input:focus {
+/* Idioma y tamaño, uno al lado del otro */
+.prefs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.prefs select {
+  width: 100%;
+}
+.dir input:focus,
+.prefs select:focus {
   border-color: var(--accent);
 }
 .btn {
