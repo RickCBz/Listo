@@ -34,6 +34,8 @@ pub struct Config {
     pub lang: String,
     /// small, medium o large. Vacío = según la pantalla.
     pub window_size: String,
+    /// Prueba: elige y banea lo que recomienda L Coach (pick.json) en lugar de tus líneas.
+    pub follow_coach: bool,
 }
 
 impl Default for Config {
@@ -50,6 +52,7 @@ impl Default for Config {
             chat_greeting: "Hola, soy Listo.".into(),
             lang: String::new(),
             window_size: String::new(),
+            follow_coach: false,
         }
     }
 }
@@ -138,6 +141,24 @@ pub fn candidate(cfg: &Config, ban: bool, position: &str, available: &[i64], avo
         .flat_map(|r| if ban { &r.bans } else { &r.picks })
         .copied()
         .find(|&c| allowed(available, c) && !avoid.contains(&c))
+}
+
+/// Una recomendación de L Coach más vieja que esto no cuenta: L Coach la renueva cada segundo.
+pub const COACH_FRESH_MS: u64 = 20_000;
+
+/// Lo que recomienda L Coach en su pick.json: `ban` o `champion`, según el turno, si el archivo está fresco.
+pub fn coach_choice(json: &str, now_ms: u64, ban: bool) -> Option<i64> {
+    let v: Value = serde_json::from_str(json).ok()?;
+    let at = v["at"].as_u64()?;
+    if now_ms.saturating_sub(at) >= COACH_FRESH_MS {
+        return None;
+    }
+    v[if ban { "ban" } else { "champion" }].as_i64().filter(|&c| c > 0)
+}
+
+/// El campeón de L Coach, si está activado, disponible y ningún aliado lo marcó o eligió.
+pub fn follow(cfg: &Config, coach: Option<i64>, available: &[i64], intents: &[i64]) -> Option<i64> {
+    coach.filter(|&c| cfg.follow_coach && allowed(available, c) && !intents.contains(&c))
 }
 
 const ROLE_KEYS: [&str; 5] = ["top", "jungle", "middle", "bottom", "utility"];
@@ -326,6 +347,36 @@ mod tests {
         assert!(has_ban(&fixture(include_str!("fixtures/draft-ban-phase.json"))));
         let blind = session(json!([[action(5, 2, "pick", 0, false, true)]]), json!([{"cellId": 2}]));
         assert!(!has_ban(&blind));
+    }
+
+    #[test]
+    fn coach_choice_reads_fresh_file_only() {
+        let file = r#"{"champion": 55, "ban": null, "role": "middle", "at": 100000}"#;
+        assert_eq!(coach_choice(file, 110_000, false), Some(55));
+        assert_eq!(coach_choice(file, 110_000, true), None, "sin ban recomendado");
+        assert_eq!(coach_choice(r#"{"champion": null, "ban": 238, "at": 100000}"#, 100_500, true), Some(238));
+        // Viejo (L Coach se cerró o se colgó), roto o vacío: no cuenta.
+        assert_eq!(coach_choice(file, 120_000, false), None);
+        assert_eq!(coach_choice("{roto", 100_000, false), None);
+        assert_eq!(coach_choice("", 100_000, false), None);
+    }
+
+    #[test]
+    fn follows_coach_only_when_on_and_available() {
+        let mut c = cfg();
+        assert_eq!(follow(&c, Some(55), &[55, 122], &[]), None, "apagado por defecto");
+        c.follow_coach = true;
+        assert_eq!(follow(&c, Some(55), &[55, 122], &[]), Some(55));
+        assert_eq!(follow(&c, Some(55), &[-1], &[]), Some(55), "[-1] = cualquiera");
+        assert_eq!(follow(&c, Some(55), &[122], &[]), None, "no lo tengo o ya lo eligieron");
+        assert_eq!(follow(&c, Some(55), &[55], &[55]), None, "lo marcó un aliado");
+        assert_eq!(follow(&c, None, &[55], &[]), None);
+    }
+
+    #[test]
+    fn old_config_does_not_follow_coach() {
+        let c: Config = serde_json::from_str("{}").unwrap();
+        assert!(!c.follow_coach);
     }
 
     #[test]
