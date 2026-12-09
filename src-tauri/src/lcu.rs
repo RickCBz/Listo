@@ -1,5 +1,5 @@
 //! Conexión con la API local del cliente (LCU): espera el lockfile, escucha eventos y actúa.
-use crate::{autopilot, set_notice, set_status, Shared};
+use crate::{autopilot, platform, set_notice, set_status, Shared};
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
 use futures_util::{SinkExt, StreamExt};
 use reqwest::{header, Method};
@@ -18,9 +18,6 @@ use tokio_tungstenite::{
     Connector,
 };
 
-const SETTINGS_YAML: &str =
-    r"C:\ProgramData\Riot Games\Metadata\league_of_legends.live\league_of_legends.live.product_settings.yaml";
-const DEFAULT_DIR: &str = r"C:\Riot Games\League of Legends";
 const EVENTS: [&str; 3] = [
     "OnJsonApiEvent_lol-gameflow_v1_gameflow-phase",
     "OnJsonApiEvent_lol-matchmaking_v1_ready-check",
@@ -29,32 +26,25 @@ const EVENTS: [&str; 3] = [
 
 type Res<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 
-/// Carpeta de LoL: la elegida en ajustes, la que dice el instalador de Riot o la de por defecto.
+/// Carpeta de LoL: la elegida en ajustes o la primera que exista de las conocidas en este sistema.
 pub fn league_dir(custom: &str) -> PathBuf {
     if !custom.trim().is_empty() {
         return custom.trim().into();
     }
-    std::fs::read_to_string(SETTINGS_YAML)
-        .ok()
-        .and_then(|y| {
-            y.lines().find_map(|l| {
-                l.trim()
-                    .strip_prefix("product_install_full_path:")
-                    .map(|v| v.trim().trim_matches('"').to_string())
-            })
-        })
-        .map(PathBuf::from)
-        .unwrap_or_else(|| DEFAULT_DIR.into())
+    let dirs = platform::install_dirs();
+    dirs.iter().find(|d| d.is_dir()).or(dirs.first()).cloned().unwrap_or_default()
 }
 
-/// lockfile = "LeagueClient:pid:puerto:clave:https" → (puerto, clave)
-fn parse_lock(s: &str) -> Option<(u16, String)> {
+/// lockfile = "LeagueClient:pid:puerto:clave:https" → (pid, puerto, clave)
+fn parse_lock(s: &str) -> Option<(u32, u16, String)> {
     let p: Vec<&str> = s.trim().split(':').collect();
-    Some((p.get(2)?.parse().ok()?, p.get(3)?.to_string()))
+    Some((p.get(1)?.parse().ok()?, p.get(2)?.parse().ok()?, p.get(3)?.to_string()))
 }
 
+/// Un lockfile que quedó de un cliente cerrado de golpe se ignora hasta que el cliente lo reescriba.
 fn read_lock(dir: &Path) -> Option<(u16, String)> {
-    parse_lock(&std::fs::read_to_string(dir.join("lockfile")).ok()?)
+    let (pid, port, pass) = parse_lock(&std::fs::read_to_string(dir.join("lockfile")).ok()?)?;
+    platform::client_running(pid).then_some((port, pass))
 }
 
 /// Bucle principal: sin LoL abierto solo espera eventos del sistema de archivos (0 % CPU).
@@ -79,7 +69,7 @@ pub async fn run(app: AppHandle) {
             let result = session(&app, port, &pass).await;
             set_status(&app, "waiting", false);
             if result.is_err() {
-                // shortcut: un lockfile viejo (cliente cerrado de golpe) se reintenta cada 5 s hasta que el cliente vuelva; leer el pid si molesta.
+                // El cliente escribe el lockfile antes de abrir el puerto: se reintenta mientras siga abierto.
                 tokio::select! { _ = rx.recv() => {}, _ = sleep(Duration::from_secs(5)) => {} }
                 continue;
             }
@@ -366,8 +356,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn lockfile_parses_port_and_password() {
-        assert_eq!(parse_lock("LeagueClient:12612:51234:abc_XYZ-1:https\n"), Some((51234, "abc_XYZ-1".into())));
+    fn lockfile_parses_pid_port_and_password() {
+        assert_eq!(parse_lock("LeagueClient:12612:51234:abc_XYZ-1:https\n"), Some((12612, 51234, "abc_XYZ-1".into())));
         assert_eq!(parse_lock(""), None);
         assert_eq!(parse_lock("LeagueClient:1:noport:x:https"), None);
     }

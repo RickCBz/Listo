@@ -30,7 +30,8 @@ npm run tauri build    # instalador NSIS en src-tauri/target/release/bundle
 
 - [src-tauri/src/autopilot.rs](src-tauri/src/autopilot.rs): decisiones (qué banear o elegir, cuándo bloquear, runas). Funciones puras con pruebas.
 - [src-tauri/src/lcu.rs](src-tauri/src/lcu.rs): conexión con el cliente (lockfile, WebSocket y REST).
-- [src-tauri/src/lib.rs](src-tauri/src/lib.rs): bandeja, ventana, inicio con Windows y configuración.
+- [src-tauri/src/platform](src-tauri/src/platform): dónde está el cliente y cómo saber si sigue abierto, en Windows, macOS y Linux. Para compilar en cada sistema, mira [docs/multiplataforma.md](docs/multiplataforma.md).
+- [src-tauri/src/lib.rs](src-tauri/src/lib.rs): bandeja, ventana, inicio con el sistema y configuración.
 - [src/app](src/app): pantalla de ajustes (Angular).
 - [site](site): página de descarga, publicada en GitHub Pages.
 
