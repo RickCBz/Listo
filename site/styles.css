@@ -12,6 +12,9 @@
   --ink-soft: oklch(0.36 0.07 150);
   --ban: oklch(0.72 0.15 25);
   --amber: oklch(0.82 0.14 75);
+  /* Colores de L Coach, para la sección que la invita a probar */
+  --gold: #ffc857;
+  --gold-ink: #2a1e05;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --display: Bahnschrift, "DIN Alternate", "DIN Condensed", sans-serif-condensed, "Roboto Condensed", "Arial Narrow", sans-serif;
   --body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
@@ -1136,6 +1139,78 @@ h2 {
   color: var(--text);
 }
 
+/* ---------- La app hermana: tarjeta con los colores de L Coach ---------- */
+.sibling {
+  padding-block: 0 clamp(96px, 11vw, 150px);
+}
+.sibling-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 24px clamp(24px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid color-mix(in oklch, var(--gold) 35%, transparent);
+  border-radius: 24px;
+  background: color-mix(in oklch, var(--gold) 7%, var(--bg));
+}
+.sibling-mark {
+  width: 72px;
+  height: 72px;
+}
+.sibling-mark rect {
+  fill: var(--gold);
+}
+.sibling-mark path {
+  stroke: var(--gold-ink);
+}
+.sibling .tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font: 700 0.92rem/1.2 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sibling h2 {
+  font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.8rem);
+}
+.sibling-text > p:last-child {
+  max-width: 52ch;
+  margin-top: 12px;
+  color: var(--muted);
+}
+.sibling-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 22px 15px 24px;
+  border-radius: 14px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font: 700 1.15rem/1 var(--display);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.3s var(--ease);
+}
+.sibling-btn:hover {
+  transform: translateY(-2px);
+}
+.sibling-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.2;
+  transition: transform 0.3s var(--ease);
+}
+.sibling-btn:hover svg {
+  transform: translateX(3px);
+}
+.sibling :focus-visible {
+  outline-color: var(--gold);
+}
+
 /* ---------- Apoyo: cierre en menta ---------- */
 .support {
   padding-block: clamp(80px, 10vw, 128px);
@@ -1310,6 +1385,14 @@ h2 {
   }
   .light-notes {
     margin-left: 0;
+  }
+  .sibling-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .sibling-mark {
+    width: 56px;
+    height: 56px;
   }
 }
 @media (max-width: 720px) {
