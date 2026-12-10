@@ -46,7 +46,7 @@ const DDRAGON = "https://ddragon.leagueoflegends.com";
 /** Enlace de donación (Ko-fi). Vacío = el botón no se muestra. */
 const DONATE_URL = "https://ko-fi.com/rickcb";
 /** Landing de L Coach, la app hermana. */
-const LCOACH_URL = "https://rickcbz.github.io/LCoach/";
+const LCOACH_URL = "https://rickcbz.github.io/lcoach/";
 
 const norm = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
