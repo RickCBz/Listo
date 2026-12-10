@@ -242,7 +242,8 @@ async fn champ_select(app: &AppHandle, lcu: &Lcu, draft: &mut Draft, s: &Value, 
     if let Some(m) = autopilot::my_move(s).filter(|m| if m.ban { cfg.ban } else { cfg.pick }) {
         // Marca una vez por acción y estado; los bans solo en tu turno, el pick también antes (intención).
         let key = (m.id, m.in_progress);
-        if m.champion == 0 && draft.tried != Some(key) && (m.in_progress || !m.ban) {
+        let free = m.champion == 0 || autopilot::taken(s).contains(&m.champion);
+        if free && draft.tried != Some(key) && (m.in_progress || !m.ban) {
             draft.tried = Some(key);
             if let Some(c) = pick_candidate(lcu, s, cfg, m.ban).await {
                 patch_action(lcu, m.id, json!({ "championId": c })).await;
@@ -263,7 +264,7 @@ async fn champ_select(app: &AppHandle, lcu: &Lcu, draft: &mut Draft, s: &Value, 
 async fn pick_candidate(lcu: &Lcu, s: &Value, cfg: &autopilot::Config, ban: bool) -> Option<i64> {
     let path = if ban { "bannable" } else { "pickable" };
     let available = lcu.ids(&format!("/lol-champ-select/v1/{path}-champion-ids")).await;
-    let avoid = if ban { autopilot::team_intents(s) } else { vec![] };
+    let avoid = if ban { autopilot::team_intents(s) } else { autopilot::taken(s) };
     autopilot::candidate(cfg, ban, &autopilot::my_position(s), &available, &avoid)
 }
 
@@ -284,7 +285,7 @@ async fn lock_in(app: &AppHandle, lcu: &Lcu) {
     };
     let path = if m.ban { "bannable" } else { "pickable" };
     let available = lcu.ids(&format!("/lol-champ-select/v1/{path}-champion-ids")).await;
-    let champ = if m.champion != 0 && autopilot::allowed(&available, m.champion) {
+    let champ = if m.champion != 0 && autopilot::allowed(&available, m.champion) && !autopilot::taken(&s).contains(&m.champion) {
         Some(m.champion)
     } else {
         pick_candidate(lcu, &s, &cfg, m.ban).await

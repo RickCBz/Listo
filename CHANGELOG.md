@@ -2,6 +2,14 @@
 
 Lo que cambió en cada versión de Listo. Cada sección es el texto del release en GitHub: el workflow de releases la copia de aquí y falla si falta la de la versión que se publica.
 
+## [0.1.3] - 2026-12-10
+
+### Agregado
+- En Opciones, un enlace para probar L Coach, la app hermana de Listo.
+
+### Arreglado
+- Si tu primera opción ya estaba baneada o la había elegido otro jugador, Listo seguía intentándola y no elegía a nadie. Ahora la salta y elige la siguiente de tu lista. También cambia el campeón que tenías marcado si otro lo bloquea antes de tu turno.
+
 ## [0.1.2] - 2026-12-08
 
 ### Agregado

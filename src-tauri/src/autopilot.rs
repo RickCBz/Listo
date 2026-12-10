@@ -125,6 +125,15 @@ pub fn team_intents(s: &Value) -> Vec<i64> {
     team.chain(bans).flatten().filter(|&c| c > 0).collect()
 }
 
+/// Ya baneados o bloqueados por cualquiera. pickable-champion-ids son tus campeones y los sigue listando.
+pub fn taken(s: &Value) -> Vec<i64> {
+    actions(s)
+        .filter(|a| a["completed"] == true)
+        .filter_map(|a| a["championId"].as_i64())
+        .filter(|&c| c > 0)
+        .collect()
+}
+
 /// El cliente responde [-1] a bannable-champion-ids cuando se puede banear cualquiera.
 pub fn allowed(available: &[i64], c: i64) -> bool {
     available == [-1] || available.contains(&c)
@@ -333,6 +342,28 @@ mod tests {
         assert_eq!(candidate(&cfg(), false, "top", &[122, 1], &[]), Some(122));
         assert_eq!(candidate(&cfg(), false, "top", &[1], &[]), Some(1));
         assert_eq!(candidate(&cfg(), false, "top", &[99], &[]), None);
+    }
+
+    #[test]
+    fn pick_skips_champion_taken_by_enemy_or_banned() {
+        // Partida real: Yorick (83) primero y Cho'Gath (31) segundo; el rival bloqueó a Yorick y no se eligió nada,
+        // porque pickable-champion-ids sigue listando lo ya elegido o baneado.
+        let mut c = Config::default();
+        c.roles.insert("top".into(), Role { bans: vec![], picks: vec![83, 31, 86] });
+        let owned = [83, 31, 86];
+        let s = session(
+            json!([
+                [action(1, 7, "ban", 86, true, false)],
+                [action(20, 7, "pick", 83, true, false), action(21, 2, "pick", 83, false, true)]
+            ]),
+            team(),
+        );
+        let t = taken(&s);
+        assert!(t.contains(&83) && t.contains(&86));
+        assert_eq!(candidate(&c, false, "top", &owned, &t), Some(31));
+        // Tu propio pick en curso (con Yorick marcado) no cuenta como ocupado.
+        let mine = session(json!([[action(21, 2, "pick", 83, false, true)]]), team());
+        assert!(taken(&mine).is_empty());
     }
 
     #[test]
