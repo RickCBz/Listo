@@ -45,6 +45,8 @@ type Switch = "accept" | "ban" | "pick" | "runes" | "chat" | "autostart";
 const DDRAGON = "https://ddragon.leagueoflegends.com";
 /** Enlace de donación (Ko-fi). Vacío = el botón no se muestra. */
 const DONATE_URL = "https://ko-fi.com/rickcb";
+/** Landing de L Coach, la app hermana. */
+const LCOACH_URL = "https://rickcbz.github.io/LCoach/";
 
 const norm = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
@@ -280,6 +282,10 @@ export class AppComponent implements OnInit, OnDestroy {
   /** Cambiar la carpeta reinicia la app para vigilar la nueva. */
   applyDir() {
     this.save({ ...this.config()!, league_dir: this.dir().trim() });
+  }
+
+  tryCoach() {
+    openUrl(LCOACH_URL);
   }
 
   donate() {
