@@ -173,6 +173,18 @@
         </div>
       </div>
 
+      <section class="sister">
+        <svg class="sister-icon" viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="9" fill="#FFC857" />
+          <path d="M9.5 19l4.5-4.5 3.5 3.5 5-5M18.5 13h4v4" fill="none" stroke="#2A1E05" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <b>{{ t().tryTitle }}</b>
+          <small>{{ t().tryText }}</small>
+        </div>
+        <button class="btn" (click)="tryCoach()">{{ t().tryButton }}</button>
+      </section>
+
       <p class="legal">{{ t().legal }}</p>
     </main>
   }
