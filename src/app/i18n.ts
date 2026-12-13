@@ -51,8 +51,8 @@ const es = {
   checking: "Buscando…",
   latest: "Al día",
   checkFailed: "No se pudo buscar · Reintentar",
-  tryTitle: "¿Ya probaste L Coach?",
-  tryText: "La app hermana de Listo: en partida te sugiere qué ítems armar según lo que arma el enemigo, y en la selección qué campeón elegir. Gratis.",
+  tryTitle: "¿Eres nuevo en LoL?",
+  tryText: "Prueba L Coach, la app hermana de Listo: te dice qué ítems comprar contra el enemigo y qué campeón elegir, con su motivo. Gratis.",
   tryButton: "Descargar",
   checkUpdate: "Buscar actualización",
 };
@@ -111,8 +111,8 @@ const en: Texts = {
   checking: "Checking…",
   latest: "Up to date",
   checkFailed: "Couldn't check · Retry",
-  tryTitle: "Have you tried L Coach?",
-  tryText: "Listo's sister app: in game it suggests which items to build against what the enemy builds, and in champ select which champion to pick. Free.",
+  tryTitle: "New to League?",
+  tryText: "Try L Coach, Listo's sister app: it tells you which items to buy against the enemy and which champion to pick, and why. Free.",
   tryButton: "Download",
   checkUpdate: "Check for updates",
 };
@@ -169,8 +169,8 @@ const pt: Texts = {
   checking: "Procurando…",
   latest: "Atualizado",
   checkFailed: "Falha ao procurar · Tentar de novo",
-  tryTitle: "Já experimentou o L Coach?",
-  tryText: "O app irmão do Listo: na partida sugere quais itens montar contra o que o inimigo monta, e na seleção qual campeão escolher. Grátis.",
+  tryTitle: "Novo no LoL?",
+  tryText: "Experimente o L Coach, o app irmão do Listo: ele diz quais itens comprar contra o inimigo e qual campeão escolher, com o motivo. Grátis.",
   tryButton: "Baixar",
   checkUpdate: "Procurar atualização",
 };
