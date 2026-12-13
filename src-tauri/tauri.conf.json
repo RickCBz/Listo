@@ -17,7 +17,8 @@
   },
   "bundle": {
     "active": true,
-    "createUpdaterArtifacts": true
+    "createUpdaterArtifacts": true,
+    "windows": { "nsis": { "installerIcon": "icons/icon.ico" } }
   },
   "plugins": {
     "updater": {

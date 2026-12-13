@@ -9,6 +9,9 @@ Al publicar, renombra esta sección a la versión nueva.
 ### Cambiado
 - En Opciones, la tarjeta de L Coach le habla al que recién empieza: «¿Eres nuevo en LoL?» y prueba L Coach.
 
+### Arreglado
+- El instalador descargado muestra el ícono de Listo en vez del genérico.
+
 ## [0.1.4] - 2026-12-13
 
 ### Agregado
