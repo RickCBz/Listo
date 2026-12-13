@@ -2,6 +2,13 @@
 
 Lo que cambió en cada versión de Listo. Cada sección es el texto del release en GitHub: el workflow de releases la copia de aquí y falla si falta la de la versión que se publica.
 
+## [Sin publicar]
+
+Al publicar, renombra esta sección a la versión nueva. El enlace a L Coach espera a que su landing esté publicada.
+
+### Agregado
+- En Opciones, un enlace para probar L Coach, la app hermana de Listo.
+
 ## [0.1.3] - 2026-12-13
 
 ### Arreglado
