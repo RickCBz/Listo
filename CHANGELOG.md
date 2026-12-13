@@ -2,9 +2,7 @@
 
 Lo que cambió en cada versión de Listo. Cada sección es el texto del release en GitHub: el workflow de releases la copia de aquí y falla si falta la de la versión que se publica.
 
-## [Sin publicar]
-
-Al publicar, renombra esta sección a la versión nueva.
+## [0.1.5] - 2026-12-13
 
 ### Cambiado
 - En Opciones, la tarjeta de L Coach le habla al que recién empieza: «¿Eres nuevo en LoL?» y prueba L Coach.
