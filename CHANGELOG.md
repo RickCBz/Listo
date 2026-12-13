@@ -7,7 +7,8 @@ Lo que cambió en cada versión de Listo. Cada sección es el texto del release 
 Al publicar, renombra esta sección a la versión nueva. El enlace a L Coach espera a que su landing esté publicada.
 
 ### Agregado
-- En Opciones, un enlace para probar L Coach, la app hermana de Listo.
+- En Opciones, «¿Ya probaste L Coach?» con un botón «Descargar» que abre su página.
+- «Vincular con L Coach» (apagado al inicio): con L Coach abierto, Listo elige y banea lo que te recomienda L Coach con tu Champion pool. Si L Coach no está abierto o su recomendación ya no se puede, usa tus listas. Tu elección manual siempre gana.
 
 ## [0.1.3] - 2026-12-13
 

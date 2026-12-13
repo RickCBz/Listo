@@ -29,6 +29,7 @@ const es = {
     accept: { title: "Aceptar partida", hint: "En cuanto aparece." },
     ban: { title: "Banear", hint: "Marca al empezar y confirma con 5 s restantes." },
     pick: { title: "Elegir campeón", hint: "Bloquea con 5 s restantes si no lo hiciste tú." },
+    follow_coach: { title: "Vincular con L Coach", hint: "Elige y banea lo que recomienda L Coach. Si L Coach no está abierto, usa tus líneas." },
     runes: { title: "Runas recomendadas", hint: "Solo en tu página de runas «Listo»." },
     chat: { title: "Mensaje en el chat", hint: "Al empezar la selección, avisa tu rol, picks y bans." },
     autostart: { title: "Iniciar con Windows", hint: "Espera a LoL sin gastar recursos." },
@@ -52,7 +53,7 @@ const es = {
   checkFailed: "No se pudo buscar · Reintentar",
   tryTitle: "¿Ya probaste L Coach?",
   tryText: "La app hermana de Listo: en partida te sugiere qué ítems armar según lo que arma el enemigo, y en la selección qué campeón elegir. Gratis.",
-  tryButton: "Probar L Coach",
+  tryButton: "Descargar",
   checkUpdate: "Buscar actualización",
 };
 
@@ -88,6 +89,7 @@ const en: Texts = {
     accept: { title: "Accept match", hint: "As soon as it pops." },
     ban: { title: "Ban", hint: "Hovers at the start and locks with 5 s left." },
     pick: { title: "Pick champion", hint: "Locks with 5 s left if you didn't." },
+    follow_coach: { title: "Link with L Coach", hint: "Picks and bans what L Coach recommends. If L Coach isn't open, uses your lists." },
     runes: { title: "Recommended runes", hint: "Only on your “Listo” rune page." },
     chat: { title: "Chat message", hint: "When champ select starts, posts your role, picks and bans." },
     autostart: { title: "Start with Windows", hint: "Waits for LoL without using resources." },
@@ -111,7 +113,7 @@ const en: Texts = {
   checkFailed: "Couldn't check · Retry",
   tryTitle: "Have you tried L Coach?",
   tryText: "Listo's sister app: in game it suggests which items to build against what the enemy builds, and in champ select which champion to pick. Free.",
-  tryButton: "Try L Coach",
+  tryButton: "Download",
   checkUpdate: "Check for updates",
 };
 
@@ -145,6 +147,7 @@ const pt: Texts = {
     accept: { title: "Aceitar partida", hint: "Assim que aparecer." },
     ban: { title: "Banir", hint: "Marca no início e confirma com 5 s restantes." },
     pick: { title: "Escolher campeão", hint: "Confirma com 5 s restantes se você não confirmou." },
+    follow_coach: { title: "Vincular ao L Coach", hint: "Escolhe e bana o que o L Coach recomenda. Se o L Coach não estiver aberto, usa suas listas." },
     runes: { title: "Runas recomendadas", hint: "Só na sua página de runas “Listo”." },
     chat: { title: "Mensagem no chat", hint: "No início da seleção, avisa sua rota, picks e bans." },
     autostart: { title: "Iniciar com o Windows", hint: "Espera o LoL sem gastar recursos." },
@@ -168,7 +171,7 @@ const pt: Texts = {
   checkFailed: "Falha ao procurar · Tentar de novo",
   tryTitle: "Já experimentou o L Coach?",
   tryText: "O app irmão do Listo: na partida sugere quais itens montar contra o que o inimigo monta, e na seleção qual campeão escolher. Grátis.",
-  tryButton: "Experimentar o L Coach",
+  tryButton: "Baixar",
   checkUpdate: "Procurar atualização",
 };
 

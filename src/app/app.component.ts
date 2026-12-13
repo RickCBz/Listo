@@ -22,6 +22,7 @@ interface Config {
   chat_greeting: string;
   lang: string;
   window_size: string;
+  follow_coach: boolean;
 }
 interface Status {
   text: string;
@@ -40,7 +41,7 @@ interface UpdateState {
   progress?: number;
 }
 type Kind = "bans" | "picks";
-type Switch = "accept" | "ban" | "pick" | "runes" | "chat" | "autostart";
+type Switch = "accept" | "ban" | "pick" | "follow_coach" | "runes" | "chat" | "autostart";
 
 const DDRAGON = "https://ddragon.leagueoflegends.com";
 /** Enlace de donación (Ko-fi). Vacío = el botón no se muestra. */
@@ -58,7 +59,7 @@ const norm = (s: string) =>
 export class AppComponent implements OnInit, OnDestroy {
   readonly roles = ["top", "jungle", "middle", "bottom", "utility", "any"];
   readonly kinds: Kind[] = ["picks", "bans"];
-  readonly switches: Switch[] = ["accept", "ban", "pick", "runes", "chat", "autostart"];
+  readonly switches: Switch[] = ["accept", "ban", "pick", "follow_coach", "runes", "chat", "autostart"];
   readonly slots = [0, 1, 2];
   /** "" = a ciegas: sin rol ni bans. */
   readonly previewRoles = [...this.roles.filter((r) => r !== "any"), ""];
