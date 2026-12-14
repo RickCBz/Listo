@@ -54,11 +54,11 @@
               @let ids = list(k);
               @let id = ids[i];
               @let c = champ(id);
-              <div class="slot">
+              <div class="slot" [class.over]="over() === k + i" (dragover)="dragOver($event, k, i)" (dragleave)="over.set(null)" (drop)="drop(k, i)">
                 @if (id !== undefined) {
-                  <button class="tile" [class.active]="isPicking(k, i)" (click)="open(k, i)" [attr.aria-label]="t().change(i + 1, c?.name ?? '#' + id)">
+                  <button class="tile" draggable="true" [attr.data-slot]="k + i" [class.dragging]="dragging()?.kind === k && dragging()?.slot === i" [class.active]="isPicking(k, i)" (click)="open(k, i)" [attr.aria-label]="t().change(i + 1, c?.name ?? '#' + id)" [title]="t().reorderHint" (dragstart)="dragStart($event, k, i)" (dragend)="dragEnd()" (keydown.arrowleft)="step(k, i, -1)" (keydown.arrowright)="step(k, i, 1)">
                     @if (c) {
-                      <img [src]="c.icon" alt="" width="48" height="48" />
+                      <img [src]="c.icon" alt="" width="48" height="48" draggable="false" />
                     } @else {
                       <span class="noimg">#{{ id }}</span>
                     }

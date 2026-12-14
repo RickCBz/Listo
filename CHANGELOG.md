@@ -2,6 +2,13 @@
 
 Lo que cambió en cada versión de Listo. Cada sección es el texto del release en GitHub: el workflow de releases la copia de aquí y falla si falta la de la versión que se publica.
 
+## [Sin publicar]
+
+Al publicar, renombra esta sección a la versión nueva.
+
+### Agregado
+- En Campeones, arrastra un campeón a otra posición de su lista para cambiar el orden de picks o bans, sin borrarlo y volver a ponerlo. Con el teclado, selecciónalo y usa ← y →.
+
 ## [0.1.5] - 2026-12-13
 
 ### Cambiado

@@ -5,6 +5,7 @@ import { listen, UnlistenFn } from "@tauri-apps/api/event";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { check, Update } from "@tauri-apps/plugin-updater";
 import { LANGS, TEXTS } from "./i18n";
+import { moved } from "./order";
 
 interface Role {
   bans: number[];
@@ -79,6 +80,9 @@ export class AppComponent implements OnInit, OnDestroy {
   champsError = signal(false);
   role = signal("top");
   picking = signal<{ kind: Kind; slot: number } | null>(null);
+  /** El campeón que se está arrastrando y la casilla bajo el puntero ("picks0", "bans2"). */
+  dragging = signal<{ kind: Kind; slot: number } | null>(null);
+  over = signal<string | null>(null);
   query = signal("");
   dir = signal("");
   dirDetected = signal("");
@@ -251,6 +255,46 @@ export class AppComponent implements OnInit, OnDestroy {
   remove(kind: Kind, slot: number) {
     this.setList(kind, this.list(kind).filter((_, i) => i !== slot));
     this.picking.set(null);
+  }
+
+  dragStart(e: DragEvent, kind: Kind, slot: number) {
+    this.dragging.set({ kind, slot });
+    e.dataTransfer!.effectAllowed = "move";
+    e.dataTransfer!.setData("text/plain", kind + slot);
+  }
+
+  dragOver(e: DragEvent, kind: Kind, slot: number) {
+    // Solo dentro de la misma lista: un pick no pasa a bans, y lo que venga de afuera no hace nada.
+    if (this.dragging()?.kind !== kind) return;
+    e.preventDefault();
+    e.dataTransfer!.dropEffect = "move";
+    this.over.set(kind + slot);
+  }
+
+  drop(kind: Kind, slot: number) {
+    const d = this.dragging();
+    if (d?.kind === kind) this.move(kind, d.slot, slot);
+    this.dragEnd();
+  }
+
+  dragEnd() {
+    this.dragging.set(null);
+    this.over.set(null);
+  }
+
+  /** Flechas del teclado: un lugar a la izquierda o a la derecha, y el foco lo sigue. */
+  step(kind: Kind, slot: number, by: number) {
+    if (this.move(kind, slot, slot + by)) setTimeout(() => document.querySelector<HTMLElement>(`[data-slot="${kind}${slot + by}"]`)?.focus());
+  }
+
+  private move(kind: Kind, from: number, to: number) {
+    const list = moved(this.list(kind), from, to);
+    const changed = list !== this.list(kind);
+    if (changed) {
+      this.setList(kind, list);
+      this.picking.set(null);
+    }
+    return changed;
   }
 
   private setList(kind: Kind, list: number[]) {

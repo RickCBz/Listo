@@ -24,7 +24,8 @@ const es = {
   champsError: "No se pudo cargar la lista de campeones. Revisa tu conexión a internet y vuelve a abrir esta ventana.",
   champsLoading: "Cargando campeones…",
   noMatch: (q: string) => `Ningún campeón coincide con «${q}».`,
-  full: "Lista completa. Toca un campeón de arriba para cambiarlo.",
+  full: "Lista completa. Toca un campeón de arriba para cambiarlo o arrástralo para cambiar el orden.",
+  reorderHint: "Toca para cambiarlo, arrastra o usa las flechas para moverlo",
   switches: {
     accept: { title: "Aceptar partida", hint: "En cuanto aparece." },
     ban: { title: "Banear", hint: "Marca al empezar y confirma con 5 s restantes." },
@@ -84,7 +85,8 @@ const en: Texts = {
   champsError: "Couldn't load the champion list. Check your internet connection and open this window again.",
   champsLoading: "Loading champions…",
   noMatch: (q) => `No champion matches “${q}”.`,
-  full: "List complete. Click a champion above to change it.",
+  full: "List complete. Click a champion above to change it, or drag it to change the order.",
+  reorderHint: "Click to change it, drag or use the arrow keys to move it",
   switches: {
     accept: { title: "Accept match", hint: "As soon as it pops." },
     ban: { title: "Ban", hint: "Hovers at the start and locks with 5 s left." },
@@ -142,7 +144,8 @@ const pt: Texts = {
   champsError: "Não foi possível carregar a lista de campeões. Verifique sua conexão com a internet e abra esta janela de novo.",
   champsLoading: "Carregando campeões…",
   noMatch: (q) => `Nenhum campeão corresponde a “${q}”.`,
-  full: "Lista completa. Clique em um campeão acima para trocá-lo.",
+  full: "Lista completa. Clique em um campeão acima para trocá-lo ou arraste para mudar a ordem.",
+  reorderHint: "Clique para trocá-lo, arraste ou use as setas para movê-lo",
   switches: {
     accept: { title: "Aceitar partida", hint: "Assim que aparecer." },
     ban: { title: "Banir", hint: "Marca no início e confirma com 5 s restantes." },

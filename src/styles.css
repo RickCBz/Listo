@@ -319,6 +319,17 @@ h1 {
 .tile.active {
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
 }
+/* Arrastrar para cambiar el orden */
+.tile[draggable="true"] {
+  cursor: grab;
+}
+.tile.dragging {
+  opacity: 0.35;
+}
+.slot.over .tile {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .tile.add {
   border: 1.5px dashed var(--line);
   background: transparent;

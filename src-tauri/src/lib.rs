@@ -281,7 +281,9 @@ fn open_settings(app: &AppHandle) {
         return;
     }
     // Se crea oculta para mostrarla ya con su tamaño y posición.
+    // Sin el manejador de archivos soltados: en Windows se come el arrastrar del HTML (ordenar las listas).
     let built = WebviewWindowBuilder::new(app, "main", WebviewUrl::default())
+        .disable_drag_drop_handler()
         .title("Listo")
         .resizable(false)
         .maximizable(false)
