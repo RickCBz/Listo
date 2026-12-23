@@ -2,6 +2,11 @@
 
 Lo que cambió en cada versión de Listo. Cada sección es el texto del release en GitHub: el workflow de releases la copia de aquí y falla si falta la de la versión que se publica.
 
+## [0.1.8] - 2026-12-23
+
+### Arreglado
+- En Opciones, «Descargar» abre la página de Coach en su dirección definitiva: la de la versión anterior dejó de funcionar.
+
 ## [0.1.7] - 2026-12-23
 
 ### Cambiado
