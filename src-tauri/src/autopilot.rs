@@ -1,7 +1,7 @@
 //! Decisiones de la selección de campeón, sin red, para poder probarlas.
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use std::collections::HashMap;
+use std::{collections::HashMap, fs, path::Path};
 
 /// Se bloquea cuando quedan estos milisegundos en tu turno.
 pub const LOCK_MARGIN_MS: i64 = 5000;
@@ -34,7 +34,7 @@ pub struct Config {
     pub lang: String,
     /// small, medium o large. Vacío = según la pantalla.
     pub window_size: String,
-    /// Prueba: elige y banea lo que recomienda L Coach (pick.json) en lugar de tus líneas.
+    /// Prueba: elige y banea lo que recomienda Coach (pick.json) en lugar de tus líneas.
     pub follow_coach: bool,
 }
 
@@ -152,10 +152,10 @@ pub fn candidate(cfg: &Config, ban: bool, position: &str, available: &[i64], avo
         .find(|&c| allowed(available, c) && !avoid.contains(&c))
 }
 
-/// Una recomendación de L Coach más vieja que esto no cuenta: L Coach la renueva cada segundo.
+/// Una recomendación de Coach más vieja que esto no cuenta: Coach la renueva cada segundo.
 pub const COACH_FRESH_MS: u64 = 20_000;
 
-/// Lo que recomienda L Coach en su pick.json: `ban` o `champion`, según el turno, si el archivo está fresco.
+/// Lo que recomienda Coach en su pick.json: `ban` o `champion`, según el turno, si el archivo está fresco.
 pub fn coach_choice(json: &str, now_ms: u64, ban: bool) -> Option<i64> {
     let v: Value = serde_json::from_str(json).ok()?;
     let at = v["at"].as_u64()?;
@@ -165,7 +165,14 @@ pub fn coach_choice(json: &str, now_ms: u64, ban: bool) -> Option<i64> {
     v[if ban { "ban" } else { "champion" }].as_i64().filter(|&c| c > 0)
 }
 
-/// El campeón de L Coach, si está activado, disponible y ningún aliado lo marcó o eligió.
+/// Lo mismo, leyendo el archivo: `pe.lcoach.app` es la carpeta de cuando Coach se llamaba L Coach.
+pub fn coach_file(data: &Path, now_ms: u64, ban: bool) -> Option<i64> {
+    ["pe.coach.app", "pe.lcoach.app"].iter().find_map(|dir| {
+        coach_choice(&fs::read_to_string(data.join(dir).join("pick.json")).ok()?, now_ms, ban)
+    })
+}
+
+/// El campeón de Coach, si está activado, disponible y ningún aliado lo marcó o eligió.
 pub fn follow(cfg: &Config, coach: Option<i64>, available: &[i64], intents: &[i64]) -> Option<i64> {
     coach.filter(|&c| cfg.follow_coach && allowed(available, c) && !intents.contains(&c))
 }
@@ -364,10 +371,27 @@ mod tests {
         assert_eq!(coach_choice(file, 110_000, false), Some(55));
         assert_eq!(coach_choice(file, 110_000, true), None, "sin ban recomendado");
         assert_eq!(coach_choice(r#"{"champion": null, "ban": 238, "at": 100000}"#, 100_500, true), Some(238));
-        // Viejo (L Coach se cerró o se colgó), roto o vacío: no cuenta.
+        // Viejo (Coach se cerró o se colgó), roto o vacío: no cuenta.
         assert_eq!(coach_choice(file, 120_000, false), None);
         assert_eq!(coach_choice("{roto", 100_000, false), None);
         assert_eq!(coach_choice("", 100_000, false), None);
+    }
+
+    #[test]
+    fn coach_file_is_read_with_its_new_and_old_name() {
+        let base = std::env::temp_dir().join(format!("listo-coach-{}", std::process::id()));
+        let put = |dir: &str, champion: i64, at: u64| {
+            fs::create_dir_all(base.join(dir)).unwrap();
+            fs::write(base.join(dir).join("pick.json"), json!({"champion": champion, "ban": null, "at": at}).to_string()).unwrap();
+        };
+        assert_eq!(coach_file(&base, 100_500, false), None, "sin Coach");
+        put("pe.lcoach.app", 55, 100_000);
+        assert_eq!(coach_file(&base, 100_500, false), Some(55), "L Coach, sin actualizar");
+        put("pe.coach.app", 103, 100_000);
+        assert_eq!(coach_file(&base, 100_500, false), Some(103), "manda el nuevo");
+        put("pe.coach.app", 103, 10_000);
+        assert_eq!(coach_file(&base, 100_500, false), Some(55), "el nuevo está viejo");
+        fs::remove_dir_all(&base).unwrap();
     }
 
     #[test]

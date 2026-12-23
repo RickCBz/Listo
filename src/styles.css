@@ -727,7 +727,7 @@ input[role="switch"]:checked::after {
   color: var(--muted);
   font-size: 12px;
 }
-/* «¿Ya probaste L Coach?» */
+/* «¿Ya probaste Coach?» */
 .sister {
   display: flex;
   flex: none;

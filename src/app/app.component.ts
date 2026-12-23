@@ -47,8 +47,8 @@ type Switch = "accept" | "ban" | "pick" | "follow_coach" | "runes" | "chat" | "a
 const DDRAGON = "https://ddragon.leagueoflegends.com";
 /** Enlace de donación (Ko-fi). Vacío = el botón no se muestra. */
 const DONATE_URL = "https://ko-fi.com/rickcb";
-/** Landing de L Coach, la app hermana. */
-const LCOACH_URL = "https://rickcbz.github.io/lcoach/";
+/** Landing de Coach, la app hermana. */
+const COACH_URL = "https://rickcbz.github.io/coach/";
 
 const norm = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
@@ -330,7 +330,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   tryCoach() {
-    openUrl(LCOACH_URL);
+    openUrl(COACH_URL);
   }
 
   donate() {

@@ -253,7 +253,7 @@ async fn champ_select(app: &AppHandle, lcu: &Lcu, draft: &mut Draft, s: &Value, 
                 draft.marked = Some(c);
             }
         } else if let Some(c) = coach.filter(|&c| c != m.champion && m.champion != 0 && draft.marked == Some(m.champion) && (m.in_progress || !m.ban)) {
-            // L Coach cambió de recomendación (un rival eligió) y lo marcado es de Listo: se sigue a L Coach.
+            // Coach cambió de recomendación (un rival eligió) y lo marcado es de Listo: se sigue a Coach.
             if pick_candidate(lcu, s, cfg, m.ban, Some(c)).await == Some(c) {
                 patch_action(lcu, m.id, json!({ "championId": c })).await;
                 draft.marked = Some(c);
@@ -271,27 +271,27 @@ async fn champ_select(app: &AppHandle, lcu: &Lcu, draft: &mut Draft, s: &Value, 
     }
 }
 
-/// Lo de L Coach si se puede; si no, tus líneas.
+/// Lo de Coach si se puede; si no, tus líneas.
 async fn pick_candidate(lcu: &Lcu, s: &Value, cfg: &autopilot::Config, ban: bool, coach: Option<i64>) -> Option<i64> {
     let path = if ban { "bannable" } else { "pickable" };
     let available = lcu.ids(&format!("/lol-champ-select/v1/{path}-champion-ids")).await;
     let intents = autopilot::team_intents(s);
     let taken = autopilot::taken(s);
     let avoid = if ban { intents.clone() } else { taken.clone() };
-    // Lo de L Coach tampoco puede ser lo que ya marcó un aliado ni un campeón ya baneado o elegido.
+    // Lo de Coach tampoco puede ser lo que ya marcó un aliado ni un campeón ya baneado o elegido.
     let skip: Vec<i64> = intents.into_iter().chain(taken).collect();
     autopilot::follow(cfg, coach, &available, &skip)
         .or_else(|| autopilot::candidate(cfg, ban, &autopilot::my_position(s), &available, &avoid))
 }
 
-/// La recomendación de L Coach para este turno, si «Vincular con L Coach» está activado y es reciente.
+/// La recomendación de Coach para este turno, si «Vincular con Coach» está activado y es reciente.
 fn coach_choice(app: &AppHandle, cfg: &autopilot::Config, ban: bool) -> Option<i64> {
     if !cfg.follow_coach {
         return None;
     }
-    let path = app.path().local_data_dir().ok()?.join("pe.lcoach.app").join("pick.json");
+    let data = app.path().local_data_dir().ok()?;
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).ok()?.as_millis() as u64;
-    autopilot::coach_choice(&std::fs::read_to_string(path).ok()?, now, ban)
+    autopilot::coach_file(&data, now, ban)
 }
 
 async fn patch_action(lcu: &Lcu, id: i64, body: Value) -> Option<Value> {
@@ -299,7 +299,7 @@ async fn patch_action(lcu: &Lcu, id: i64, body: Value) -> Option<Value> {
 }
 
 /// Quedan 5 s: bloquea lo que esté marcado (tu elección manual si cambiaste); si ya no se puede, tu siguiente opción.
-/// Con «Vincular con L Coach», lo que marcó Listo cede ante la recomendación de L Coach; tu elección manual, no.
+/// Con «Vincular con Coach», lo que marcó Listo cede ante la recomendación de Coach; tu elección manual, no.
 async fn lock_in(app: &AppHandle, lcu: &Lcu, marked: Option<i64>) {
     let st = app.state::<Shared>();
     if st.paused.load(Ordering::Relaxed) {

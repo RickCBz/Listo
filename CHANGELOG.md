@@ -2,6 +2,14 @@
 
 Lo que cambió en cada versión de Listo. Cada sección es el texto del release en GitHub: el workflow de releases la copia de aquí y falla si falta la de la versión que se publica.
 
+## [Sin publicar]
+
+Al publicar, renombra esta sección a la versión nueva.
+
+### Cambiado
+- L Coach ahora se llama Coach: «Vincular con Coach» funciona con el nombre nuevo y también con L Coach, si todavía no lo actualizaste.
+- En Opciones, «Descargar» abre la página nueva de Coach.
+
 ## [0.1.6] - 2026-12-14
 
 ### Agregado
@@ -10,7 +18,7 @@ Lo que cambió en cada versión de Listo. Cada sección es el texto del release 
 ## [0.1.5] - 2026-12-13
 
 ### Cambiado
-- En Opciones, la tarjeta de L Coach le habla al que recién empieza: «¿Eres nuevo en LoL?» y prueba L Coach.
+- En Opciones, la tarjeta de Coach le habla al que recién empieza: «¿Eres nuevo en LoL?» y prueba Coach.
 
 ### Arreglado
 - El instalador descargado muestra el ícono de Listo en vez del genérico.
@@ -18,8 +26,8 @@ Lo que cambió en cada versión de Listo. Cada sección es el texto del release 
 ## [0.1.4] - 2026-12-13
 
 ### Agregado
-- En Opciones, «¿Ya probaste L Coach?» con un botón «Descargar» que abre su página.
-- «Vincular con L Coach» (apagado al inicio): con L Coach abierto, Listo elige y banea lo que te recomienda L Coach con tu Champion pool. Si L Coach no está abierto o su recomendación ya no se puede, usa tus listas. Tu elección manual siempre gana.
+- En Opciones, «¿Ya probaste Coach?» con un botón «Descargar» que abre su página.
+- «Vincular con Coach» (apagado al inicio): con Coach abierto, Listo elige y banea lo que te recomienda Coach con tu Champion pool. Si Coach no está abierto o su recomendación ya no se puede, usa tus listas. Tu elección manual siempre gana.
 
 ## [0.1.3] - 2026-12-13
 

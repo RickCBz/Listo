@@ -12,7 +12,7 @@
   --ink-soft: oklch(0.36 0.07 150);
   --ban: oklch(0.72 0.15 25);
   --amber: oklch(0.82 0.14 75);
-  /* Colores de L Coach, para la sección que la invita a probar */
+  /* Colores de Coach, para la sección que la invita a probar */
   --gold: #ffc857;
   --gold-ink: #2a1e05;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -1139,7 +1139,7 @@ h2 {
   color: var(--text);
 }
 
-/* ---------- La app hermana: tarjeta con los colores de L Coach ---------- */
+/* ---------- La app hermana: tarjeta con los colores de Coach ---------- */
 .sibling {
   padding-block: 0 clamp(96px, 11vw, 150px);
 }
