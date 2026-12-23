@@ -2,9 +2,7 @@
 
 Lo que cambió en cada versión de Listo. Cada sección es el texto del release en GitHub: el workflow de releases la copia de aquí y falla si falta la de la versión que se publica.
 
-## [Sin publicar]
-
-Al publicar, renombra esta sección a la versión nueva.
+## [0.1.7] - 2026-12-23
 
 ### Cambiado
 - L Coach ahora se llama Coach: «Vincular con Coach» funciona con el nombre nuevo y también con L Coach, si todavía no lo actualizaste.
